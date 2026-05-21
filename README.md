@@ -1,6 +1,6 @@
 # Health Report Generator
 
-A Python service that turns raw hormone and symptom data from the **Inito Fertility Monitor** into a pixel-perfect, multi-section PDF health report. The report gives users a longitudinal view of their cycle history, hormone trends, symptom patterns, and educational content — all in a single shareable document.
+A Python service that turns raw hormone and symptom data from the **Inito Users Data** into a multi-section PDF health report. The report gives users a longitudinal view of their cycle history, hormone trends, symptom patterns, and educational content — all in a single shareable document.
 
 ---
 
