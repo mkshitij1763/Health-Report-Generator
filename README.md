@@ -15,7 +15,7 @@ A Python service that turns raw hormone and symptom data from the **Inito Users 
 
 | Section | Content |
 |---|---|
-| 0a — Cover | Patient name, report date, Inito branding |
+| 0a — Cover | Inito branding + Health Report |
 | 0b — Table of Contents | Clickable links to each section |
 | 1 — Cycle Overview | Avg cycle/period length · colour-coded day bars · gap badges |
 | 2 — Cycles Comparison | Stacked hormone charts (E3G · PdG · LH · FSH) per cycle |
