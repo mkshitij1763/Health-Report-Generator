@@ -1,0 +1,246 @@
+{
+  "user": {
+    "name": "Jane Doe",
+    "generated_date": "2026-05-13"
+  },
+  "cycles": [
+
+    {
+      "_comment": "CYCLE 1 — Normal 28-day cycle. All bar types: period (CD1-5), high (CD9-13), peak (CD14), ovulation confirmed (CD15-19), low rest. No gaps. Effective = 28.",
+      "cycle_id": "c1",
+      "start_date": "2025-01-01",
+      "end_date": "2025-01-28",
+      "cycle_length": 28,
+      "is_pregnancy": false,
+      "pregnancy_confirmed_cd": null,
+      "hormone_readings": [
+        {"cycle_day": 1,  "date": "2025-01-01", "time": "08:00", "fertility": "period",       "e3g": 8.2,  "pdg": 0.2,  "lh": 3.1,  "fsh": 7.5,  "bbt": 97.2},
+        {"cycle_day": 2,  "date": "2025-01-02", "time": "08:00", "fertility": "period",       "e3g": 9.1,  "pdg": 0.2,  "lh": 3.3,  "fsh": 7.8,  "bbt": 97.1},
+        {"cycle_day": 3,  "date": "2025-01-03", "time": "08:00", "fertility": "period",       "e3g": 10.5, "pdg": 0.3,  "lh": 3.5,  "fsh": 8.0,  "bbt": 97.3},
+        {"cycle_day": 9,  "date": "2025-01-09", "time": "08:00", "fertility": "high",      "e3g": 28.4, "pdg": 0.5,  "lh": 5.2,  "fsh": 6.1,  "bbt": 97.1},
+        {"cycle_day": 11, "date": "2025-01-11", "time": "08:00", "fertility": "high",      "e3g": 38.9, "pdg": 0.6,  "lh": 6.8,  "fsh": 5.9,  "bbt": 97.0},
+        {"cycle_day": 13, "date": "2025-01-13", "time": "08:00", "fertility": "high",      "e3g": 52.3, "pdg": 0.7,  "lh": 8.1,  "fsh": 5.5,  "bbt": 96.9},
+        {"cycle_day": 14, "date": "2025-01-14", "time": "08:00", "fertility": "peak",      "e3g": 71.2, "pdg": 0.9,  "lh": 42.5, "fsh": 10.2, "bbt": 97.0},
+        {"cycle_day": 15, "date": "2025-01-15", "time": "08:00", "fertility": "ovulation", "e3g": 65.1, "pdg": 4.5,  "lh": 12.1, "fsh": 5.2,  "bbt": 97.8},
+        {"cycle_day": 17, "date": "2025-01-17", "time": "08:00", "fertility": "ovulation", "e3g": 42.3, "pdg": 9.8,  "lh": 5.3,  "fsh": 4.1,  "bbt": 98.1},
+        {"cycle_day": 19, "date": "2025-01-19", "time": "08:00", "fertility": "ovulation", "e3g": 28.1, "pdg": 12.3, "lh": 4.2,  "fsh": 3.8,  "bbt": 98.2},
+        {"cycle_day": 22, "date": "2025-01-22", "time": "08:00", "fertility": "low",       "e3g": 15.3, "pdg": 9.5,  "lh": 3.5,  "fsh": 3.2,  "bbt": 98.0},
+        {"cycle_day": 25, "date": "2025-01-25", "time": "08:00", "fertility": "low",       "e3g": 10.2, "pdg": 5.1,  "lh": 3.1,  "fsh": 3.5,  "bbt": 97.8},
+        {"cycle_day": 28, "date": "2025-01-28", "time": "08:00", "fertility": "low",       "e3g": 8.1,  "pdg": 2.3,  "lh": 3.0,  "fsh": 4.2,  "bbt": 97.5}
+      ],
+      "symptom_logs": [
+        {"cycle_day": 1,  "date": "2025-01-01", "flow": "heavy",    "pelvic_pain": "moderate", "mood": ["irritated"], "symptoms": ["cramps", "backache"]},
+        {"cycle_day": 2,  "date": "2025-01-02", "flow": "heavy",    "pelvic_pain": "light",    "mood": ["irritated"], "symptoms": ["cramps"]},
+        {"cycle_day": 3,  "date": "2025-01-03", "flow": "medium",   "mood": ["calm"]},
+        {"cycle_day": 4,  "date": "2025-01-04", "flow": "light"},
+        {"cycle_day": 5,  "date": "2025-01-05", "flow": "spotting"},
+        {"cycle_day": 13, "date": "2025-01-13", "sex": "unprotected", "sex_drive": "high"},
+        {"cycle_day": 14, "date": "2025-01-14", "sex": "unprotected"},
+        {"cycle_day": 22, "date": "2025-01-22", "mood": ["calm"],      "symptoms": ["bloating"]},
+        {"cycle_day": 25, "date": "2025-01-25", "mood": ["mood_swings"], "symptoms": ["headache", "fatigue"]}
+      ]
+    },
+
+    {
+      "_comment": "CYCLE 2 — Gap of 27 CDs (CDs 5-31 untested). Gap < 28 so NOT collapsed — all 32 bars shown. Effective = 32. Tests just-below-threshold boundary.",
+      "cycle_id": "c2",
+      "start_date": "2025-01-29",
+      "end_date": "2025-03-01",
+      "cycle_length": 32,
+      "is_pregnancy": false,
+      "pregnancy_confirmed_cd": null,
+      "hormone_readings": [
+        {"cycle_day": 1,  "date": "2025-01-29", "time": "08:00", "fertility": "period",  "e3g": 7.8,  "pdg": 0.2, "lh": 3.0, "fsh": 7.2},
+        {"cycle_day": 2,  "date": "2025-01-30", "time": "08:00", "fertility": "period",  "e3g": 9.0,  "pdg": 0.2, "lh": 3.1, "fsh": 7.4},
+        {"cycle_day": 3,  "date": "2025-01-31", "time": "08:00", "fertility": "low",  "e3g": 10.2, "pdg": 0.3, "lh": 3.3, "fsh": 7.6},
+        {"cycle_day": 4,  "date": "2025-02-01", "time": "08:00", "fertility": "low",  "e3g": 11.5, "pdg": 0.3, "lh": 3.5, "fsh": 7.5},
+        {"cycle_day": 32, "date": "2025-03-01", "time": "08:00", "fertility": "high", "e3g": 38.0, "pdg": 0.5, "lh": 5.5, "fsh": 6.0}
+      ],
+      "symptom_logs": [
+        {"cycle_day": 1, "date": "2025-01-29", "flow": "heavy", "pelvic_pain": "moderate", "symptoms": ["cramps"]},
+        {"cycle_day": 2, "date": "2025-01-30", "flow": "heavy"},
+        {"cycle_day": 3, "date": "2025-01-31", "flow": "medium"},
+        {"cycle_day": 4, "date": "2025-02-01", "flow": "light"}
+      ]
+    },
+
+    {
+      "_comment": "CYCLE 3 — Gap of exactly 28 CDs (CDs 5-32 untested = 28 days). Collapses to '· 28d gap ·'. Effective = 60 - 28 = 32. Tests exact threshold.",
+      "cycle_id": "c3",
+      "start_date": "2025-03-02",
+      "end_date": "2025-04-30",
+      "cycle_length": 60,
+      "is_pregnancy": false,
+      "pregnancy_confirmed_cd": null,
+      "hormone_readings": [
+        {"cycle_day": 1,  "date": "2025-03-02", "time": "08:00", "fertility": "period",       "e3g": 8.0,  "pdg": 0.2, "lh": 2.9,  "fsh": 7.1},
+        {"cycle_day": 2,  "date": "2025-03-03", "time": "08:00", "fertility": "period",       "e3g": 9.5,  "pdg": 0.2, "lh": 3.1,  "fsh": 7.3},
+        {"cycle_day": 3,  "date": "2025-03-04", "time": "08:00", "fertility": "low",       "e3g": 11.0, "pdg": 0.3, "lh": 3.4,  "fsh": 7.6},
+        {"cycle_day": 4,  "date": "2025-03-05", "time": "08:00", "fertility": "low",       "e3g": 12.5, "pdg": 0.3, "lh": 3.6,  "fsh": 7.5},
+        {"cycle_day": 33, "date": "2025-04-03", "time": "08:00", "fertility": "high",      "e3g": 36.0, "pdg": 0.5, "lh": 5.5,  "fsh": 6.1},
+        {"cycle_day": 35, "date": "2025-04-05", "time": "08:00", "fertility": "high",      "e3g": 52.0, "pdg": 0.7, "lh": 7.5,  "fsh": 5.6},
+        {"cycle_day": 37, "date": "2025-04-07", "time": "08:00", "fertility": "peak",      "e3g": 70.0, "pdg": 1.1, "lh": 41.0, "fsh": 10.0},
+        {"cycle_day": 38, "date": "2025-04-08", "time": "08:00", "fertility": "ovulation", "e3g": 46.0, "pdg": 5.5, "lh": 14.0, "fsh": 6.0},
+        {"cycle_day": 41, "date": "2025-04-11", "time": "08:00", "fertility": "ovulation", "e3g": 22.0, "pdg": 11.0,"lh": 4.2,  "fsh": 3.9},
+        {"cycle_day": 50, "date": "2025-04-20", "time": "08:00", "fertility": "low",       "e3g": 8.5,  "pdg": 2.5, "lh": 3.0,  "fsh": 3.8},
+        {"cycle_day": 60, "date": "2025-04-30", "time": "08:00", "fertility": "low",       "e3g": 7.8,  "pdg": 1.5, "lh": 3.0,  "fsh": 4.5}
+      ],
+      "symptom_logs": [
+        {"cycle_day": 1,  "date": "2025-03-02", "flow": "heavy",  "pelvic_pain": "moderate", "symptoms": ["cramps"]},
+        {"cycle_day": 2,  "date": "2025-03-03", "flow": "heavy"},
+        {"cycle_day": 3,  "date": "2025-03-04", "flow": "medium"},
+        {"cycle_day": 4,  "date": "2025-03-05", "flow": "light"},
+        {"cycle_day": 37, "date": "2025-04-07", "sex": "unprotected", "sex_drive": "high"},
+        {"cycle_day": 38, "date": "2025-04-08", "sex": "unprotected"}
+      ]
+    },
+
+    {
+      "_comment": "CYCLE 4 — Gap of 35 CDs (CDs 5-39 untested). Gap > 28 so collapses to '· 35d gap ·'. Effective = 60 - 35 = 25. Tests above-threshold gap.",
+      "cycle_id": "c4",
+      "start_date": "2025-05-01",
+      "end_date": "2025-06-29",
+      "cycle_length": 60,
+      "is_pregnancy": false,
+      "pregnancy_confirmed_cd": null,
+      "hormone_readings": [
+        {"cycle_day": 1,  "date": "2025-05-01", "time": "08:00", "fertility": "period",       "e3g": 8.1,  "pdg": 0.2, "lh": 3.0,  "fsh": 7.3},
+        {"cycle_day": 2,  "date": "2025-05-02", "time": "08:00", "fertility": "period",       "e3g": 9.3,  "pdg": 0.2, "lh": 3.2,  "fsh": 7.5},
+        {"cycle_day": 3,  "date": "2025-05-03", "time": "08:00", "fertility": "period",       "e3g": 10.8, "pdg": 0.3, "lh": 3.4,  "fsh": 7.7},
+        {"cycle_day": 4,  "date": "2025-05-04", "time": "08:00", "fertility": "low",       "e3g": 12.0, "pdg": 0.3, "lh": 3.6,  "fsh": 7.6},
+        {"cycle_day": 40, "date": "2025-06-09", "time": "08:00", "fertility": "high",      "e3g": 38.0, "pdg": 0.5, "lh": 5.5,  "fsh": 6.0},
+        {"cycle_day": 42, "date": "2025-06-11", "time": "08:00", "fertility": "high",      "e3g": 55.0, "pdg": 0.7, "lh": 7.8,  "fsh": 5.5},
+        {"cycle_day": 44, "date": "2025-06-13", "time": "08:00", "fertility": "peak",      "e3g": 73.0, "pdg": 1.1, "lh": 43.0, "fsh": 10.2},
+        {"cycle_day": 45, "date": "2025-06-14", "time": "08:00", "fertility": "ovulation", "e3g": 48.0, "pdg": 5.8, "lh": 16.0, "fsh": 6.3},
+        {"cycle_day": 48, "date": "2025-06-17", "time": "08:00", "fertility": "ovulation", "e3g": 24.0, "pdg": 11.5,"lh": 4.3,  "fsh": 3.9},
+        {"cycle_day": 57, "date": "2025-06-26", "time": "08:00", "fertility": "low",       "e3g": 8.5,  "pdg": 2.5, "lh": 3.0,  "fsh": 4.0},
+        {"cycle_day": 60, "date": "2025-06-29", "time": "08:00", "fertility": "low",       "e3g": 7.5,  "pdg": 1.5, "lh": 3.0,  "fsh": 4.5}
+      ],
+      "symptom_logs": [
+        {"cycle_day": 1,  "date": "2025-05-01", "flow": "heavy",  "pelvic_pain": "severe",   "symptoms": ["cramps", "headache"]},
+        {"cycle_day": 2,  "date": "2025-05-02", "flow": "heavy",  "pelvic_pain": "moderate", "symptoms": ["cramps"]},
+        {"cycle_day": 3,  "date": "2025-05-03", "flow": "medium"},
+        {"cycle_day": 4,  "date": "2025-05-04", "flow": "light"},
+        {"cycle_day": 44, "date": "2025-06-13", "sex": "unprotected", "sex_drive": "high"},
+        {"cycle_day": 45, "date": "2025-06-14", "sex": "unprotected"}
+      ]
+    },
+
+    {
+      "_comment": "CYCLE 5 — PAST pregnancy confirmed at CD 20. Bars CD1-20 + 1 pink bar at CD21. Badge: '· 8d pregnancy ·' (no date). Effective = 20.",
+      "cycle_id": "c5",
+      "start_date": "2025-06-30",
+      "end_date": "2025-07-27",
+      "cycle_length": 28,
+      "is_pregnancy": true,
+      "pregnancy_confirmed_cd": 20,
+      "hormone_readings": [
+        {"cycle_day": 1,  "date": "2025-06-30", "time": "08:00", "fertility": "period",       "e3g": 8.5,  "pdg": 0.2, "lh": 3.0,  "fsh": 7.3},
+        {"cycle_day": 2,  "date": "2025-07-01", "time": "08:00", "fertility": "period",       "e3g": 9.2,  "pdg": 0.2, "lh": 3.1,  "fsh": 7.5},
+        {"cycle_day": 3,  "date": "2025-07-02", "time": "08:00", "fertility": "low",       "e3g": 10.8, "pdg": 0.3, "lh": 3.4,  "fsh": 7.8},
+        {"cycle_day": 9,  "date": "2025-07-08", "time": "08:00", "fertility": "high",      "e3g": 40.0, "pdg": 0.5, "lh": 5.5,  "fsh": 6.0},
+        {"cycle_day": 11, "date": "2025-07-10", "time": "08:00", "fertility": "high",      "e3g": 52.0, "pdg": 0.7, "lh": 7.2,  "fsh": 5.5},
+        {"cycle_day": 13, "date": "2025-07-12", "time": "08:00", "fertility": "peak",      "e3g": 76.0, "pdg": 1.2, "lh": 44.0, "fsh": 10.2},
+        {"cycle_day": 14, "date": "2025-07-13", "time": "08:00", "fertility": "ovulation", "e3g": 52.0, "pdg": 5.5, "lh": 16.0, "fsh": 6.5},
+        {"cycle_day": 17, "date": "2025-07-16", "time": "08:00", "fertility": "ovulation", "e3g": 30.0, "pdg": 12.5,"lh": 4.5,  "fsh": 4.0},
+        {"cycle_day": 20, "date": "2025-07-19", "time": "08:00", "fertility": "pregnancy", "e3g": 32.0, "pdg": 20.0,"lh": 3.5,  "fsh": 3.2}
+      ],
+      "symptom_logs": [
+        {"cycle_day": 1,  "date": "2025-06-30", "flow": "heavy", "pelvic_pain": "moderate", "symptoms": ["cramps"]},
+        {"cycle_day": 2,  "date": "2025-07-01", "flow": "heavy"},
+        {"cycle_day": 3,  "date": "2025-07-02", "flow": "medium"},
+        {"cycle_day": 4,  "date": "2025-07-03", "flow": "light"},
+        {"cycle_day": 13, "date": "2025-07-12", "sex": "unprotected", "sex_drive": "high"},
+        {"cycle_day": 14, "date": "2025-07-13", "sex": "unprotected"},
+        {"cycle_day": 20, "date": "2025-07-19", "pregnancy_test": "positive"}
+      ]
+    },
+
+    {
+      "_comment": "CYCLE 6 — Normal 28-day cycle. Page 1 has C1-C6 = 6 rows. One more fits before overflow.",
+      "cycle_id": "c6",
+      "start_date": "2025-07-28",
+      "end_date": "2025-08-24",
+      "cycle_length": 28,
+      "is_pregnancy": false,
+      "pregnancy_confirmed_cd": null,
+      "hormone_readings": [
+        {"cycle_day": 1,  "date": "2025-07-28", "time": "08:00", "fertility": "period",       "e3g": 8.0,  "pdg": 0.2, "lh": 3.0,  "fsh": 7.2},
+        {"cycle_day": 2,  "date": "2025-07-29", "time": "08:00", "fertility": "low",       "e3g": 9.1,  "pdg": 0.2, "lh": 3.1,  "fsh": 7.4},
+        {"cycle_day": 3,  "date": "2025-07-30", "time": "08:00", "fertility": "low",       "e3g": 10.5, "pdg": 0.3, "lh": 3.4,  "fsh": 7.7},
+        {"cycle_day": 10, "date": "2025-08-06", "time": "08:00", "fertility": "high",      "e3g": 32.0, "pdg": 0.5, "lh": 5.5,  "fsh": 6.1},
+        {"cycle_day": 13, "date": "2025-08-09", "time": "08:00", "fertility": "high",      "e3g": 50.0, "pdg": 0.7, "lh": 7.5,  "fsh": 5.6},
+        {"cycle_day": 15, "date": "2025-08-11", "time": "08:00", "fertility": "peak",      "e3g": 72.0, "pdg": 1.1, "lh": 42.0, "fsh": 10.0},
+        {"cycle_day": 16, "date": "2025-08-12", "time": "08:00", "fertility": "ovulation", "e3g": 48.0, "pdg": 5.5, "lh": 14.0, "fsh": 6.0},
+        {"cycle_day": 19, "date": "2025-08-15", "time": "08:00", "fertility": "ovulation", "e3g": 24.0, "pdg": 11.0,"lh": 4.2,  "fsh": 3.9},
+        {"cycle_day": 24, "date": "2025-08-20", "time": "08:00", "fertility": "low",       "e3g": 10.0, "pdg": 5.0, "lh": 3.1,  "fsh": 3.5},
+        {"cycle_day": 28, "date": "2025-08-24", "time": "08:00", "fertility": "low",       "e3g": 8.0,  "pdg": 1.8, "lh": 3.0,  "fsh": 4.3}
+      ],
+      "symptom_logs": [
+        {"cycle_day": 1, "date": "2025-07-28", "flow": "heavy", "pelvic_pain": "light", "symptoms": ["cramps"]},
+        {"cycle_day": 2, "date": "2025-07-29", "flow": "heavy"},
+        {"cycle_day": 3, "date": "2025-07-30", "flow": "medium"},
+        {"cycle_day": 4, "date": "2025-07-31", "flow": "light"},
+        {"cycle_day": 15, "date": "2025-08-11", "sex": "unprotected", "sex_drive": "high"}
+      ]
+    },
+
+    {
+      "_comment": "CYCLE 7 — Normal 28-day cycle. This is row 7 on page 1 (max). Page 1 now exactly full.",
+      "cycle_id": "c7",
+      "start_date": "2025-08-25",
+      "end_date": "2025-09-21",
+      "cycle_length": 28,
+      "is_pregnancy": false,
+      "pregnancy_confirmed_cd": null,
+      "hormone_readings": [
+        {"cycle_day": 1,  "date": "2025-08-25", "time": "08:00", "fertility": "period",       "e3g": 8.1,  "pdg": 0.2, "lh": 3.0,  "fsh": 7.3},
+        {"cycle_day": 3,  "date": "2025-08-27", "time": "08:00", "fertility": "low",       "e3g": 10.0, "pdg": 0.3, "lh": 3.3,  "fsh": 7.6},
+        {"cycle_day": 11, "date": "2025-09-04", "time": "08:00", "fertility": "high",      "e3g": 35.0, "pdg": 0.5, "lh": 5.8,  "fsh": 6.0},
+        {"cycle_day": 14, "date": "2025-09-07", "time": "08:00", "fertility": "peak",      "e3g": 68.0, "pdg": 1.0, "lh": 40.0, "fsh": 9.8},
+        {"cycle_day": 15, "date": "2025-09-08", "time": "08:00", "fertility": "ovulation", "e3g": 44.0, "pdg": 5.2, "lh": 13.0, "fsh": 6.0},
+        {"cycle_day": 18, "date": "2025-09-11", "time": "08:00", "fertility": "ovulation", "e3g": 22.0, "pdg": 10.5,"lh": 4.1,  "fsh": 3.8},
+        {"cycle_day": 24, "date": "2025-09-17", "time": "08:00", "fertility": "low",       "e3g": 9.5,  "pdg": 4.8, "lh": 3.1,  "fsh": 3.4},
+        {"cycle_day": 28, "date": "2025-09-21", "time": "08:00", "fertility": "low",       "e3g": 8.0,  "pdg": 1.8, "lh": 3.0,  "fsh": 4.2}
+      ],
+      "symptom_logs": [
+        {"cycle_day": 1, "date": "2025-08-25", "flow": "heavy", "symptoms": ["cramps"]},
+        {"cycle_day": 2, "date": "2025-08-26", "flow": "heavy"},
+        {"cycle_day": 3, "date": "2025-08-27", "flow": "medium"},
+        {"cycle_day": 4, "date": "2025-08-28", "flow": "light"},
+        {"cycle_day": 14, "date": "2025-09-07", "sex": "unprotected", "sex_drive": "high"}
+      ]
+    },
+
+    {
+      "_comment": "CYCLE 8 — CURRENT active pregnancy confirmed at CD 18 (last cycle). Badge: '· Nd pregnancy on May 13, 2026 ·'. Effective = 18. This is row 1 on PAGE 2 — tests page overflow.",
+      "cycle_id": "c8",
+      "start_date": "2025-09-22",
+      "end_date": "2026-05-13",
+      "cycle_length": 234,
+      "is_pregnancy": true,
+      "pregnancy_confirmed_cd": 18,
+      "hormone_readings": [
+        {"cycle_day": 1,  "date": "2025-09-22", "time": "08:00", "fertility": "period",       "e3g": 8.2,  "pdg": 0.2, "lh": 3.0,  "fsh": 7.4},
+        {"cycle_day": 2,  "date": "2025-09-23", "time": "08:00", "fertility": "low",       "e3g": 9.5,  "pdg": 0.2, "lh": 3.2,  "fsh": 7.6},
+        {"cycle_day": 3,  "date": "2025-09-24", "time": "08:00", "fertility": "low",       "e3g": 11.2, "pdg": 0.3, "lh": 3.5,  "fsh": 7.9},
+        {"cycle_day": 8,  "date": "2025-09-29", "time": "08:00", "fertility": "high",      "e3g": 34.0, "pdg": 0.5, "lh": 5.5,  "fsh": 6.1},
+        {"cycle_day": 10, "date": "2025-10-01", "time": "08:00", "fertility": "high",      "e3g": 52.0, "pdg": 0.7, "lh": 7.2,  "fsh": 5.6},
+        {"cycle_day": 12, "date": "2025-10-03", "time": "08:00", "fertility": "peak",      "e3g": 76.0, "pdg": 1.2, "lh": 43.0, "fsh": 10.0},
+        {"cycle_day": 13, "date": "2025-10-04", "time": "08:00", "fertility": "ovulation", "e3g": 50.0, "pdg": 5.8, "lh": 17.0, "fsh": 6.5},
+        {"cycle_day": 16, "date": "2025-10-07", "time": "08:00", "fertility": "ovulation", "e3g": 28.0, "pdg": 12.5,"lh": 4.5,  "fsh": 4.0},
+        {"cycle_day": 18, "date": "2025-10-09", "time": "08:00", "fertility": "pregnancy", "e3g": 32.0, "pdg": 20.0,"lh": 3.5,  "fsh": 3.2}
+      ],
+      "symptom_logs": [
+        {"cycle_day": 1,  "date": "2025-09-22", "flow": "heavy", "pelvic_pain": "moderate", "symptoms": ["cramps", "backache"]},
+        {"cycle_day": 2,  "date": "2025-09-23", "flow": "heavy"},
+        {"cycle_day": 3,  "date": "2025-09-24", "flow": "medium"},
+        {"cycle_day": 4,  "date": "2025-09-25", "flow": "light"},
+        {"cycle_day": 12, "date": "2025-10-03", "sex": "unprotected", "sex_drive": "high"},
+        {"cycle_day": 13, "date": "2025-10-04", "sex": "unprotected"},
+        {"cycle_day": 18, "date": "2025-10-09", "pregnancy_test": "positive"}
+      ]
+    }
+
+  ]
+}
