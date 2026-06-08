@@ -66,7 +66,6 @@ _BAR_TO_CD_GAP      = 3.0
 _CD_LABEL_H         = 6.0
 _INTER_ROW_GAP      = 25.0   # gap between separate cycle entries
 _SUB_ROW_GAP        = 10.0   # gap between wrapped sub-rows of the same cycle
-_CARD_H             = 276.0
 _LABEL_H            = 11.0
 
 # Page row limits (each visual sub-row counts as 1)
@@ -80,9 +79,10 @@ _MAX_ROWS_LANDSCAPE_CONT  = 5
 
 # ─── Helpers ──────────────────────────────────────────────────────────────────
 
-def _short_date(date_str: str) -> str:
+def _short_date(date_str: str, show_year: bool = False) -> str:
     try:
-        return datetime.strptime(date_str, "%Y-%m-%d").strftime("%b %-d")
+        fmt = "%b %-d, %Y" if show_year else "%b %-d"
+        return datetime.strptime(date_str, "%Y-%m-%d").strftime(fmt)
     except Exception:
         return date_str
 
@@ -98,13 +98,19 @@ def _today_str() -> str:
     return date.today().strftime("%b %-d, %Y")
 
 
+def _get_period_cds(cycle: Cycle) -> set[int]:
+    """Return all CDs that are period days, from either symptom_logs or hormone_readings."""
+    from_flow = {s.cycle_day for s in cycle.symptom_logs
+                 if s.flow and s.flow not in (None, "none")}
+    from_fert = {r.cycle_day for r in cycle.hormone_readings if r.fertility == "period"}
+    return from_flow | from_fert
+
+
 def _bar_color(cycle: Cycle, cd: int, eff_fert: dict | None = None) -> Color:
     # The +1 bar (one past confirmed CD) is always pink
     if cycle.is_pregnancy and cycle.pregnancy_confirmed_cd and cd > cycle.pregnancy_confirmed_cd:
         return _C_PREG
-    flow_cds = {s.cycle_day for s in cycle.symptom_logs
-                if s.flow and s.flow not in (None, "none")}
-    if cd in flow_cds:
+    if cd in _get_period_cds(cycle):
         return _C_PERIOD
     # Use the effective fertility (8-day HF propagation) when available
     if eff_fert is not None:
@@ -133,8 +139,7 @@ def _compute_averages(cycles: list[Cycle]) -> tuple[int, int]:
                else cy.cycle_length)
         total_c += eff
         n_c += 1
-        period_days = sum(1 for s in cy.symptom_logs
-                          if s.flow and s.flow not in (None, "none"))
+        period_days = len(_get_period_cds(cy))
         if period_days:
             total_p += period_days
             n_p += 1
@@ -142,12 +147,21 @@ def _compute_averages(cycles: list[Cycle]) -> tuple[int, int]:
             round(total_p / n_p) if n_p else 0)
 
 
-def _find_gaps(cycle: Cycle, max_cd: int | None = None) -> list[tuple[int, int]]:
+def _find_gaps(cycle: Cycle, max_cd: int | None = None,
+               treat_low_as_gap: bool = False) -> list[tuple[int, int]]:
     """Return list of (gap_start_cd, gap_end_cd) for runs of >=28 CDs with no hormone tests.
 
     max_cd caps the scan so pregnancy cycles don't flag post-confirmation days as gaps.
+    If treat_low_as_gap, days with only a 'low' fertility reading also count as untested.
     """
-    tested = {r.cycle_day for r in cycle.hormone_readings}
+    # Period days always break a gap regardless of mode — they have real data to show
+    period_cds = _get_period_cds(cycle)
+    if treat_low_as_gap:
+        tested = {r.cycle_day for r in cycle.hormone_readings
+                  if r.fertility and r.fertility != "low"}
+    else:
+        tested = {r.cycle_day for r in cycle.hormone_readings}
+    tested |= period_cds
     end = min(max_cd, cycle.cycle_length) if max_cd is not None else cycle.cycle_length
     gaps: list[tuple[int, int]] = []
     run_start: int | None = None
@@ -167,7 +181,8 @@ def _find_gaps(cycle: Cycle, max_cd: int | None = None) -> list[tuple[int, int]]
     return gaps
 
 
-def _build_segments(cycle: Cycle, is_current_pregnancy: bool) -> list:
+def _build_segments(cycle: Cycle, is_current_pregnancy: bool,
+                    treat_low_as_gap: bool = False) -> list:
     """
     Break a cycle into renderable segments, respecting:
     - Pregnancy clip (stop bars at confirmed_cd + 1 pink bar)
@@ -184,7 +199,7 @@ def _build_segments(cycle: Cycle, is_current_pregnancy: bool) -> list:
     else:
         effective_end = cycle.cycle_length
 
-    gaps = _find_gaps(cycle, max_cd=effective_end)
+    gaps = _find_gaps(cycle, max_cd=effective_end, treat_low_as_gap=treat_low_as_gap)
     gap_set: dict[int, int] = {}  # start_cd → end_cd
     for gs, ge in gaps:
         for cd in range(gs, ge + 1):
@@ -212,6 +227,16 @@ def _build_segments(cycle: Cycle, is_current_pregnancy: bool) -> list:
     if current_bars:
         segments.append(("bars", current_bars))
 
+    # If the cycle ends with a gap, trim the last gap by 1 day and expose
+    # the final CD as a visible low-fertility bar.
+    if segments and segments[-1][0] == "gap":
+        gap_days = segments[-1][1]
+        if gap_days > 1:
+            segments[-1] = ("gap", gap_days - 1)
+        else:
+            segments.pop()
+        segments.append(("bars", [effective_end]))
+
     # Append pregnancy badge at the end
     if cycle.is_pregnancy and cycle.pregnancy_confirmed_cd:
         preg_days = cycle.cycle_length - cycle.pregnancy_confirmed_cd
@@ -227,18 +252,21 @@ def _draw_stat_card(c: rl_canvas.Canvas, x: float, y_bot: float,
                     label: str, value: int) -> None:
     c.setFillColor(_C_WHITE)
     c.rect(x, y_bot, card_w, card_h, fill=1, stroke=0)
-    y_text = y_bot + 15
-    c.setFont(FONT_REGULAR, 9)
+    # c.setStrokeColor(Color(0.1, 0.1, 0.1))
+    # c.setLineWidth(0.5)
+    # c.rect(x, y_bot, card_w, card_h, fill=1, stroke=1)
+    y_text = y_bot + 14
+    c.setFont(FONT_REGULAR, 11)
     c.setFillColor(_C_TEXT_DK)
     c.drawString(x + 16, y_text, label)
-    c.setFont(FONT_BOLD, 18)
+    c.setFont(FONT_BOLD, 22)
     num_str = str(value)
-    num_w = c.stringWidth(num_str, FONT_BOLD, 18)
-    d_w   = c.stringWidth("d", FONT_REGULAR, 10)
-    x_val = x + card_w - 16 - num_w - d_w
+    num_w = c.stringWidth(num_str, FONT_BOLD, 22)
+    d_w   = c.stringWidth("d", FONT_REGULAR, 12)
+    x_val = x + card_w - 10 - num_w - d_w
     c.setFillColor(_C_TEXT_DK)
     c.drawString(x_val, y_text, num_str)
-    c.setFont(FONT_REGULAR, 10)
+    c.setFont(FONT_REGULAR, 12)
     c.drawString(x_val + num_w, y_text, "d")
 
 
@@ -267,7 +295,7 @@ def _draw_legend(c: rl_canvas.Canvas, x_start: float, y_top: float,
 def _draw_gap_badge(c: rl_canvas.Canvas, bx: float, bar_bot: float,
                     n_days: int) -> float:
     """Draw '· Nd gap ·' badge. Returns the width consumed."""
-    text = f"· {n_days}d gap ·"
+    text = f"· {n_days}d no tests ·"
     c.setFont(FONT_REGULAR, 8)
     c.setFillColor(_C_TEXT_DK)
     tw = c.stringWidth(text, FONT_REGULAR, 8)
@@ -301,6 +329,8 @@ def _draw_cycle_row(
     bar_step: float,
     max_bars_per_row: int,
     is_current_pregnancy: bool,
+    show_year: bool = False,
+    treat_low_as_gap: bool = False,
 ) -> int:
     """
     Draw a complete cycle entry (label + all sub-rows of bars).
@@ -310,31 +340,39 @@ def _draw_cycle_row(
     eff_fert  = _compute_effective_fertility(
         full_rmap, cycle.cycle_length, cycle.is_pregnancy, cycle.pregnancy_confirmed_cd
     )
-    colored_label_cds = _colored_cds(cycle)
-    segments = _build_segments(cycle, is_current_pregnancy)
+    segments = _build_segments(cycle, is_current_pregnancy, treat_low_as_gap=treat_low_as_gap)
 
-    # ── Cycle label (drawn once above the first sub-row) ──────────────────────
+    # Period boundary CDs: first and last of each contiguous period run
+    flow_cds: set[int] = _get_period_cds(cycle)
+    period_boundary_cds: set[int] = set()
+    if flow_cds:
+        sorted_flow = sorted(flow_cds)
+        run_start = sorted_flow[0]
+        prev = sorted_flow[0]
+        for fcd in sorted_flow[1:]:
+            if fcd != prev + 1:
+                period_boundary_cds.add(run_start)
+                period_boundary_cds.add(prev)
+                run_start = fcd
+            prev = fcd
+        period_boundary_cds.add(run_start)
+        period_boundary_cds.add(prev)
+
+    # ── Cycle label (date range left-aligned; drawn now) ──────────────────────
     label_baseline = bar_top_rl + _LABEL_TO_BAR_GAP
-    date_part = f"{_short_date(cycle.start_date)} – {_short_date(cycle.end_date)}"
-    extra_part = "Pregnancy" if cycle.is_pregnancy else f"{cycle.cycle_length} days"
+    date_part  = f"{_short_date(cycle.start_date, show_year)} – {_short_date(cycle.end_date, show_year)}"
+    extra_part = f"{cycle.cycle_length} days"
 
     c.setFont(FONT_REGULAR, 9)
     c.setFillColor(_C_TEXT_DK)
     c.drawString(x_col, label_baseline, date_part)
 
-    date_w = c.stringWidth(date_part, FONT_REGULAR, 9)
-    dot_x  = x_col + date_w + 5
-    c.setFillColor(_C_DARK_TEAL)
-    c.circle(dot_x, label_baseline + 3, 1.2, fill=1, stroke=0)
-
-    c.setFont(FONT_REGULAR, 9)
-    c.setFillColor(_C_TEXT_DK)
-    c.drawString(dot_x + 5, label_baseline, extra_part)
-
     # ── Render segments across sub-rows ───────────────────────────────────────
     sub_row = 0          # current sub-row index
     bars_in_row = 0      # bars placed on the current sub-row so far
     gap_x_offset = 0.0  # extra x consumed by gap badges on current sub-row
+    # Track right edge of the last bar on sub-row 0 for label placement
+    last_row0_bar_right: float = x_col
 
     def _bar_bot(sr: int) -> float:
         """ReportLab y-bottom of bars for sub-row sr."""
@@ -362,10 +400,15 @@ def _draw_cycle_row(
                 c.setFillColor(color)
                 c.rect(bx, bb, bar_w, _BAR_H, fill=1, stroke=0)
 
-                if cd in colored_label_cds:
+                if cd in flow_cds:
+                    if cd in period_boundary_cds:
+                        cd_labels[cd] = (bx, bb)
+                elif eff_fert.get(cd) not in (None, "low"):
                     cd_labels[cd] = (bx, bb)
 
                 bars_in_row += 1
+                if sub_row == 0:
+                    last_row0_bar_right = bx + bar_w
 
         elif seg[0] == "gap":
             n_days: int = seg[1]
@@ -381,6 +424,12 @@ def _draw_cycle_row(
             bx = _cur_x()
             bb = _bar_bot(sub_row)
             _draw_preg_badge(c, bx, bb, n_days, is_cur)
+
+    # ── "X days" label — right edge aligned to last bar on row 0 ─────────────
+    c.setFont(FONT_REGULAR, 9)
+    c.setFillColor(_C_TEXT_DK)
+    extra_w = c.stringWidth(extra_part, FONT_REGULAR, 9)
+    c.drawString(last_row0_bar_right - extra_w, label_baseline, extra_part)
 
     # ── Draw CD number labels ─────────────────────────────────────────────────
     c.setFont(FONT_REGULAR, 5)
@@ -400,6 +449,8 @@ def render_cycle_overview(
     cycles: list[Cycle],
     orientation: OrientationResult,
     page_tracker: "PageTracker",
+    multi_year: bool = False,
+    treat_low_as_gap: bool = False,
 ) -> None:
     from ..pdf_builder import PageTracker
 
@@ -409,7 +460,7 @@ def render_cycle_overview(
         page_w, page_h = A4_PORTRAIT
         content_w    = CONTENT_W_PORTRAIT
         content_top  = 66.0
-        subtitle_font = 10
+        subtitle_font = 13
         stat_card_w  = 269.0
         stat_card_gap = 2.0
         stat_x_left  = MARGIN + 1
@@ -423,7 +474,7 @@ def render_cycle_overview(
         page_w, page_h = A4_LANDSCAPE
         content_w    = CONTENT_W_LANDSCAPE
         content_top  = 58.0
-        subtitle_font = 11
+        subtitle_font = 14
         stat_card_w  = 395.5
         stat_card_gap = 2.0
         stat_x_left  = MARGIN + 1
@@ -494,22 +545,23 @@ def render_cycle_overview(
     def _start_page(is_first: bool) -> float:
         """Draw white card + Cycle history header + legend. Returns first_bar_top."""
         yct = y_card_top_p1 if is_first else y_card_top_cont
-        ycb = yct - _CARD_H
         yhl = y_hist_label_p1 if is_first else y_hist_label_cont
+        # Extend card all the way down to just above the footer so every cycle
+        # row sits on the white background regardless of how many cycles there are.
+        footer_rl = page_h - (790.0 if is_portrait else 543.0)
         c.setFillColor(_C_WHITE)
-        c.rect(white_card_x, ycb, white_card_w, _CARD_H, fill=1, stroke=0)
+        c.rect(white_card_x, footer_rl, white_card_w, yct - footer_rl, fill=1, stroke=0)
         c.setFont(FONT_BOLD, 11)
         c.setFillColor(_C_TEXT_DK)
-        lbl = "Cycle history" if is_first else "Cycle history (continued)"
-        c.drawString(MARGIN + 1, yhl, lbl)
         if is_first:
+            c.drawString(MARGIN + 1, yhl, "Cycle history")
             legend_top_rl = yct - _CARD_TOP_TO_LEGEND
             _draw_legend(c, col_x_starts[0], legend_top_rl, has_pregnancy)
             # Page 1: first bar sits below legend (72pt from card top)
             return yct - 72.0
         else:
-            # Continuation: no legend — only a small top padding below the header
-            return yct - 28.0
+            # Continuation: no header — bars start with a small top margin
+            return yct - 10.0
 
     def _row_top(row_index: int, first_bar_top: float) -> float:
         """RL y-top of bars for a given row_index (0-based) on the current page."""
@@ -526,7 +578,7 @@ def render_cycle_overview(
         is_cur_preg = (cycle.is_pregnancy and cycle == last_cycle)
 
         # Estimate sub-rows this cycle will need
-        segs = _build_segments(cycle, is_cur_preg)
+        segs = _build_segments(cycle, is_cur_preg, treat_low_as_gap=treat_low_as_gap)
         total_bars = sum(len(s[1]) for s in segs if s[0] == "bars")
         estimated_sub_rows = max(1, -(-total_bars // max_bars_per_row))  # ceil div
 
@@ -541,14 +593,10 @@ def render_cycle_overview(
         row_pos = page_row
 
         bar_top = _row_top(row_pos, cur_first_bar_top)
-        # print(f"DEBUG draw: cycle={cycle.start_date}, max_bars_per_row={max_bars_per_row}, bar_step={bar_step}")
         sub_rows_drawn = _draw_cycle_row(
             c, cycle, x_col, bar_top, bar_w, bar_step,
             max_bars_per_row, is_cur_preg,
+            show_year=multi_year, treat_low_as_gap=treat_low_as_gap,
         )
-        # sub_rows_drawn = _draw_cycle_row(
-        #     c, cycle, x_col, bar_top, bar_w, bar_step,
-        #     max_bars_per_row, is_cur_preg,
-        # )
 
         page_row += sub_rows_drawn

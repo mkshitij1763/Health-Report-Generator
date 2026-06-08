@@ -32,6 +32,10 @@ from ..constants import (
 
 SECTION_NAME = "Daily Hormone Values"
 
+# ── Cycle-label appearance (the "Apr 2 – Apr 25" line above each chart) ───────
+_CYCLE_LABEL_FS     = 9     # font size (pt)
+_CYCLE_LABEL_OFFSET = 12    # pts below the content-top y where the baseline sits
+
 # ── Legend pill colours (solid end of gradient, from SVG) ────────────────────
 _PILL = {
     "bbt": (0xAB/255, 0x66/255, 0xA5/255),   # #AB66A5 pink/purple
@@ -45,10 +49,10 @@ _PILL_KEYS   = ["bbt", "pdg", "lh", "e3g", "low"]
 
 # ── Legend dots (right side) — hormone line colors ───────────────────────────
 _DOT_ITEMS = [
-    ("PdG", HORMONE_COLORS["pdg"]),   # #1989BC
-    ("LH",  HORMONE_COLORS["lh"]),    # #8828E2
-    ("FSH", HORMONE_COLORS["fsh"]),   # #ED9512
-    ("E3G", HORMONE_COLORS["e3g"]),   # #109E6F
+    ("PdG (ug/ml)",   HORMONE_COLORS["pdg"]),
+    ("LH (mIU/ml)",   HORMONE_COLORS["lh"]),
+    ("FSH (mIU/ml)",  HORMONE_COLORS["fsh"]),
+    ("E3G (ng/ml)",   HORMONE_COLORS["e3g"]),
 ]
 
 # ── Row background colours (from SVG analysis) ────────────────────────────────
@@ -68,9 +72,9 @@ _BG_PAGE = Color(0.98, 0.98, 0.98)
 
 # ── Column widths (portrait, sum=547 pt) ─────────────────────────────────────
 _COLS_P = [37.0, 42.0, 64.0, 85.0, 75.0, 62.0, 60.0, 58.0, 64.0]
-_HDRS   = ["CD", "Date", "Time", "Fertility",
-           "E3G\n(µg/g Cr)", "PdG\n(µg/mg Cr)",
-           "LH\n(mIU/mL)", "FSH\n(mIU/mL)", "BBT\n(°F)"]
+_HDRS   = ["CD", "Date", "Time\n(UTC)", "Fertility",
+           "E3G\n(ng/ml)", "PdG\n(ug/ml)",
+           "LH\n(mIU/ml)", "FSH\n(mIU/ml)", "BBT\n(°F)"]
 
 
 _PREG_BADGE = Color(0.851, 0.420, 0.812)
@@ -98,9 +102,10 @@ def _draw_preg_badge(c, x: float, y_center: float, n_days: int, is_current: bool
     c.drawString(x + 7, y_center - 3.5, text)
 
 
-def _fmt_date(s: str) -> str:
+def _fmt_date(s: str, show_year: bool = False) -> str:
     try:
-        return datetime.strptime(s, "%Y-%m-%d").strftime("%b %d")
+        fmt = "%b %-d, %Y" if show_year else "%b %-d"
+        return datetime.strptime(s, "%Y-%m-%d").strftime(fmt)
     except Exception:
         return s
 
@@ -154,7 +159,6 @@ def _draw_legend(c: rl_canvas.Canvas, x: float, y_top_rl: float,
     _C_PREG = (0.800, 0.506, 0.773)
 
     fertility_items = [
-        ("Low fertility",  _C_LOW),
         ("High fertility", _C_HIGH),
         ("Peak fertility", _C_PEAK),
         ("Ovulation Confirmed", _C_PDG),
@@ -256,6 +260,8 @@ def _render_cycle(
     content_top_from_top: float,
     footer_from_top: float,
     is_cur_preg: bool = False,
+    is_current_cycle: bool = False,
+    show_year: bool = False,
 ) -> None:
     axis_cds     = orientation.axis_cds
     footer_rl    = page_h - footer_from_top
@@ -301,17 +307,19 @@ def _render_cycle(
     y -= LEGEND_H + LEGEND_GAP
 
     # Cycle label (matching Sections 2 & 3 style)
-    s_date = _fmt_date(cycle.start_date)
-    e_date = _fmt_date(cycle.end_date)
+    s_date = _fmt_date(cycle.start_date, show_year)
+    e_date = _fmt_date(cycle.end_date, show_year)
     label = f"Cycle  {s_date} – {e_date}"
-    days_str = f"{cycle.cycle_length} days"
-    c.setFont(FONT_BOLD, 8)
+    if is_current_cycle:
+        label += "  ·  Ongoing Cycle"
+    days_str = "" if is_current_cycle else f"{cycle.cycle_length} days"
+    c.setFont(FONT_BOLD, _CYCLE_LABEL_FS)
     c.setFillColor(Color(0.07, 0.18, 0.21))
-    c.drawString(MARGIN, y - 11, label)
-    c.setFont(FONT_REGULAR, 8)
-    days_w = c.stringWidth(days_str, FONT_REGULAR, 8)
-    c.drawString(MARGIN + content_w - days_w, y - 11, days_str)
-    y -= 13
+    c.drawString(MARGIN, y - _CYCLE_LABEL_OFFSET, label)
+    c.setFont(FONT_REGULAR, _CYCLE_LABEL_FS)
+    days_w = c.stringWidth(days_str, FONT_REGULAR, _CYCLE_LABEL_FS)
+    c.drawString(MARGIN + content_w - days_w, y - _CYCLE_LABEL_OFFSET, days_str)
+    y -= 14
 
     # Chart chunk(s)
     last_chart_bot: float | None = None
@@ -321,7 +329,7 @@ def _render_cycle(
             if y - CHART_IMG_H < footer_rl + 10:
                 page_tracker.new_page(c, orientation.mode, SECTION_NAME)
                 y = content_rl
-            cl = f"CD{cs}–CD{ce}"
+            cl = f"CD{cs}–CD{ce}  · continued"
             c.setFont(FONT_REGULAR, 6)
             c.setFillColor(Color(0.45, 0.45, 0.45))
             c.drawString(MARGIN, y - 9, cl)
@@ -346,7 +354,11 @@ def _render_cycle(
         if preg_days > 0:
             cd1_x = CD1_P if axis_cds <= 33 else CD1_L
             full_rmap = {r.cycle_day: r for r in cycle.hormone_readings}
-            gap_rngs = _find_hormone_gaps(full_rmap, last_chart_cs, last_chart_ce)
+            _period_cds = ({s.cycle_day for s in cycle.symptom_logs
+                            if s.flow and s.flow not in (None, "none")} |
+                           {r.cycle_day for r in cycle.hormone_readings if r.fertility == "period"})
+            gap_rngs = _find_hormone_gaps(full_rmap, last_chart_cs, last_chart_ce,
+                                          period_cds=_period_cds)
             if gap_rngs:
                 cd_to_cx, _, cdw_eff = _build_compressed_layout(
                     gap_rngs, last_chart_cs, last_chart_ce,
@@ -378,9 +390,13 @@ def _render_cycle(
         ):
             continue
         fertility = (r.fertility or "low") if r else "low"
+        if (cycle.is_pregnancy and cycle.pregnancy_confirmed_cd
+                and cd >= cycle.pregnancy_confirmed_cd):
+            fertility = "pregnancy"
         _FERT_LABELS = {
             "ovulation": "Ovulation Confirmed",
             "pdg_rise":  "Ovulation Confirmed",
+            "pregnancy": "Pregnant",
         }
         fert_label = _FERT_LABELS.get(fertility, fertility.replace("_", " ").title()) if r else "–"
         rows.append({
@@ -441,6 +457,7 @@ def render_hormone_values(
     cycles: list[Cycle],
     orientation: OrientationResult,
     page_tracker,
+    multi_year: bool = False,
 ) -> None:
     sorted_cycles = sorted(cycles, key=lambda cy: cy.start_date)
 
@@ -457,9 +474,10 @@ def render_hormone_values(
 
     last_cycle = sorted_cycles[-1] if sorted_cycles else None
     for cycle in sorted_cycles:
-        is_cur_preg = (cycle.is_pregnancy and cycle == last_cycle)
+        is_current = (cycle == last_cycle)
+        is_cur_preg = (cycle.is_pregnancy and is_current)
         _render_cycle(
             c, cycle, orientation, page_tracker,
             content_w, page_h, content_top, footer_from_top,
-            is_cur_preg=is_cur_preg,
+            is_cur_preg=is_cur_preg, is_current_cycle=is_current, show_year=multi_year,
         )

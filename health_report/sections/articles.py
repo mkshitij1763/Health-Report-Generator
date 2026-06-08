@@ -20,7 +20,7 @@ from ..constants import (
 
 SECTION_NAME = "Useful articles"
 ASSETS_DIR = os.path.join(os.path.dirname(__file__), "..", "assets")
-LOGO_PATH = os.path.join(ASSETS_DIR, "inito_logo.png")
+LOGO_PATH = os.path.join(ASSETS_DIR, "inito_header_logo.png")
 SOCIAL_DIR = os.path.join(ASSETS_DIR, "social_icons")
 
 # Colors derived from demo
@@ -85,17 +85,29 @@ def _draw_article_card(c: rl_canvas.Canvas, article: dict, x: float, y: float,
                     width=card_w, height=thumb_h,
                     preserveAspectRatio=True, anchor="c", mask="auto")
 
-    # Title text: starts title_gap below thumbnail bottom
-    text_x = x
-    text_y = y + card_h - thumb_h - title_gap - 10
-    text_max = card_w
+    # Title: anchor from thumbnail bottom, not card bottom, so it never overflows down
+    title_area_h = card_h - thumb_h   # space below thumbnail
+    font_size    = 10
+    line_leading = 12
+    top_pad      = 14  # pt from thumbnail bottom to first text baseline
 
-    c.setFont(FONT_REGULAR, 10)
+    text_y   = y + title_area_h - top_pad
+    text_max = card_w - 4
+
+    c.setFont(FONT_REGULAR, font_size)
     c.setFillColor(_dark())
-    lines = _wrap(c, article["title"], FONT_REGULAR, 10, text_max)
-    for line in lines[:3]:
-        c.drawString(text_x, text_y, line)
-        text_y -= 12
+    lines = _wrap(c, article["title"], FONT_REGULAR, font_size, text_max)
+
+    # Only draw lines that fit within the title area (don't go below card bottom)
+    c.setStrokeColor(_dark())
+    c.setLineWidth(0.5)
+    for line in lines:
+        if text_y < y + 2:   # stop before going below card bottom
+            break
+        c.drawString(x, text_y, line)
+        lw = c.stringWidth(line, FONT_REGULAR, font_size)
+        c.line(x, text_y - 1.5, x + lw, text_y - 1.5)
+        text_y -= line_leading
 
     # Hyperlink over whole card
     c.linkURL(article["url"], (x, y, x + card_w, y + card_h))
@@ -172,21 +184,14 @@ def _draw_inito_footer_portrait(c: rl_canvas.Canvas, page_h: float, content_w: f
     logo_x = 40.0
     logo_rl_top = 227.0
 
-    #Scale up the logo sizes locally
-    scale_factor = 1.3  # Change this factor to adjust the size (e.g., 1.5 for 50% larger)
-    logo_w = LOGO_W * scale_factor
-    logo_h = LOGO_H * scale_factor
+    logo_w = LOGO_W * 1.3
+    logo_h = LOGO_H * 1.3
 
     if os.path.exists(LOGO_PATH):
-        c.drawImage(LOGO_PATH, logo_x, logo_rl_top - LOGO_H,
-                    width=LOGO_W, height=LOGO_H,
+        c.drawImage(LOGO_PATH, logo_x, logo_rl_top - logo_h,
+                    width=logo_w, height=logo_h,
                     preserveAspectRatio=True, mask="auto")
-        c.linkURL(INITO_WEBSITE_URL, (logo_x, logo_rl_top - LOGO_H, logo_x + LOGO_W, logo_rl_top))
-    else:
-        c.setFont(FONT_BOLD, 16)
-        c.setFillColor(_dark())
-        c.drawString(logo_x, logo_rl_top - 14, "inito")
-        c.linkURL(INITO_WEBSITE_URL, (logo_x, logo_rl_top - 18, logo_x + 50, logo_rl_top))
+        c.linkURL(INITO_WEBSITE_URL, (logo_x, logo_rl_top - logo_h, logo_x + logo_w, logo_rl_top))
 
     # Social icons right-aligned, RL_y_bottom=202 (display_y=640)
     icon_rl_bot = 202.0
@@ -208,7 +213,7 @@ def _draw_inito_footer_portrait(c: rl_canvas.Canvas, page_h: float, content_w: f
     # Support & Contact at RL_y=130 (display_y=712)
     c.setFont(FONT_BOLD, 9)
     c.setFillColor(_dark())
-    c.drawString(40.0, 130.0, "Support & Contact")
+    c.drawString(40.0, 130.0, "Contact & Support")
 
     # Support body at RL_y=109 (display_y=733)
     c.setFont(FONT_REGULAR, 9)
@@ -227,10 +232,10 @@ def _draw_inito_footer_portrait(c: rl_canvas.Canvas, page_h: float, content_w: f
     email_w = c.stringWidth(email_str, FONT_BOLD, 9)
     c.linkURL(f"mailto:{INITO_EMAIL}", (40.0, link_y - 2, 40.0 + email_w, link_y + 9))
 
-    help_str = f"Help Center: {INITO_SUPPORT_URL}"
-    c.drawString(152.0, link_y, help_str)
-    help_w = c.stringWidth(help_str, FONT_BOLD, 9)
-    c.linkURL(INITO_SUPPORT_URL, (152.0, link_y - 2, 152.0 + help_w, link_y + 9))
+    # help_str = f"Help Center: {INITO_SUPPORT_URL}"
+    # c.drawString(152.0, link_y, help_str)
+    # help_w = c.stringWidth(help_str, FONT_BOLD, 9)
+    # c.linkURL(INITO_SUPPORT_URL, (152.0, link_y - 2, 152.0 + help_w, link_y + 9))
 
 
 def _draw_inito_footer_landscape(c: rl_canvas.Canvas, page_h: float, content_w: float) -> None:
@@ -256,21 +261,14 @@ def _draw_inito_footer_landscape(c: rl_canvas.Canvas, page_h: float, content_w: 
     logo_x = 40.0
     logo_rl_top = 202.0
 
-    # Scale up the logo sizes locally
-    scale_factor = 1.3  # Matches the portrait scaling
-    logo_w = LOGO_W * scale_factor
-    logo_h = LOGO_H * scale_factor
+    logo_w = LOGO_W * 1.3
+    logo_h = LOGO_H * 1.3
 
     if os.path.exists(LOGO_PATH):
-        c.drawImage(LOGO_PATH, logo_x, logo_rl_top - LOGO_H,
-                    width=LOGO_W, height=LOGO_H,
+        c.drawImage(LOGO_PATH, logo_x, logo_rl_top - logo_h,
+                    width=logo_w, height=logo_h,
                     preserveAspectRatio=True, mask="auto")
-        c.linkURL(INITO_WEBSITE_URL, (logo_x, logo_rl_top - LOGO_H, logo_x + LOGO_W, logo_rl_top))
-    else:
-        c.setFont(FONT_BOLD, 16)
-        c.setFillColor(_dark())
-        c.drawString(logo_x, logo_rl_top - 14, "inito")
-        c.linkURL(INITO_WEBSITE_URL, (logo_x, logo_rl_top - 18, logo_x + 50, logo_rl_top))
+        c.linkURL(INITO_WEBSITE_URL, (logo_x, logo_rl_top - logo_h, logo_x + logo_w, logo_rl_top))
 
     # Social icons right-aligned, RL_y_bottom=177 (display_y=418)
     icon_rl_bot = 177.0
@@ -292,7 +290,7 @@ def _draw_inito_footer_landscape(c: rl_canvas.Canvas, page_h: float, content_w: 
     # Support & Contact at RL_y=118 (display_y=477)
     c.setFont(FONT_BOLD, 9)
     c.setFillColor(_dark())
-    c.drawString(40.0, 118.0, "Support & Contact")
+    c.drawString(40.0, 118.0, "Contact & Support")
 
     # Support body at RL_y=97 (display_y=498)
     c.setFont(FONT_REGULAR, 9)
@@ -311,10 +309,10 @@ def _draw_inito_footer_landscape(c: rl_canvas.Canvas, page_h: float, content_w: 
     email_w = c.stringWidth(email_str, FONT_BOLD, 9)
     c.linkURL(f"mailto:{INITO_EMAIL}", (40.0, link_y - 2, 40.0 + email_w, link_y + 9))
 
-    help_str = f"Help Center: {INITO_SUPPORT_URL}"
-    c.drawString(152.0, link_y, help_str)
-    help_w = c.stringWidth(help_str, FONT_BOLD, 9)
-    c.linkURL(INITO_SUPPORT_URL, (152.0, link_y - 2, 152.0 + help_w, link_y + 9))
+    # help_str = f"Help Center: {INITO_SUPPORT_URL}"
+    # c.drawString(152.0, link_y, help_str)
+    # help_w = c.stringWidth(help_str, FONT_BOLD, 9)
+    # c.linkURL(INITO_SUPPORT_URL, (152.0, link_y - 2, 152.0 + help_w, link_y + 9))
 
 
 def render_articles(

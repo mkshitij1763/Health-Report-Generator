@@ -6,7 +6,9 @@
       "mcp__figma__get_design_context",
       "mcp__figma__get_screenshot",
       "Bash(python generate_report.py sample_input.json output_report.pdf)",
-      "Bash(grep -E \"\\\\.\\(py|json\\)$\")"
+      "Bash(grep -E \"\\\\.\\(py|json\\)$\")",
+      "Bash(open *)",
+      "Bash(wait)"
     ]
   }
 }

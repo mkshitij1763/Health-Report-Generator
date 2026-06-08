@@ -33,8 +33,8 @@ LOGO_W = 44.0
 LOGO_H = 16.5
 
 # --- Orientation thresholds ---
-PORTRAIT_MAX_CDS = 33   # < 33 CDs → portrait
-LANDSCAPE_MAX_CDS = 48  # >= 48 CDs → chunked landscape
+PORTRAIT_MAX_CDS = 32   # < 32 CDs → portrait
+LANDSCAPE_MAX_CDS = 46  # >= 46 CDs → chunked landscape
 
 # --- Chart layout ---
 CD_WIDTH_PORTRAIT = 16.0   # points per cycle day slot (portrait)
@@ -122,10 +122,9 @@ LANDSCAPE = "landscape"
 # --- Disclaimer text ---
 DISCLAIMER_TITLE = "DISCLAIMER: THIS REPORT DOES NOT PROVIDE MEDICAL ADVICE."
 DISCLAIMER_BODY = (
-    "This information, including but not limited to text, graphics, images, and other material "
-    "contained in this report, is for informational purposes only. It is based on test results "
-    "and symptoms provided by the user. Nothing in this report is intended to be a substitute "
-    "for professional medical advice, diagnosis, or treatment."
+        "The information in this report, including text, graphics, images, and other material, is for informational"
+        "purposes only. It is based on test results, symptoms, and other information recorded by the user in the Inito"
+        "app. Nothing in this report is intended to replace professional medical advice, diagnosis, or treatment."
 )
 
 # --- Static FAQ content ---

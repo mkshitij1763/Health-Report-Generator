@@ -27,7 +27,8 @@ SECTION_NAME = "Daily Symptom Logs"
 
 # ── Layout (from demo_symptoms_dimensions.pdf) ────────────────────────────────
 _CELL_W        = 15.0    # fixed 15pt per cycle day
-_CHART_LABEL_H = 17.0    # cycle label strip height above chart
+_CYCLE_LABEL_FS = 9      # font size for the "Apr 2 – Apr 25" date label above each chart
+_CHART_LABEL_H = 17.0    # strip height for that label; label sits at (y - _CHART_LABEL_H + 3)
 _CAT_HDR_H     = 12.0    # category header row height
 
 # X-axis bar: two 12pt sub-rows
@@ -178,9 +179,10 @@ SYMPTOM_CATEGORIES = [
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
-def _fmt_date(s: str) -> str:
+def _fmt_date(s: str, show_year: bool = False) -> str:
     try:
-        return datetime.strptime(s, "%Y-%m-%d").strftime("%b %d")
+        fmt = "%b %-d, %Y" if show_year else "%b %-d"
+        return datetime.strptime(s, "%Y-%m-%d").strftime(fmt)
     except Exception:
         return s
 
@@ -320,10 +322,12 @@ def _draw_xaxis_bar(c: rl_canvas.Canvas, x: float, y_bottom: float,
 
     c.setFont(FONT_REGULAR, 6)
     c.setFillColor(_C_GRAY)
-    c.drawString(x + 4, y_mid + _XAXIS_DATE_H * 0.3, "Date")
+    tw = c.stringWidth("Date", FONT_REGULAR, 6)
+    c.drawString(x + label_col_w - tw - 4, y_mid + _XAXIS_DATE_H * 0.3, "Date")
 
     c.setFont(FONT_REGULAR, 5.5)
-    c.drawString(x + 4, y_bottom + _XAXIS_CD_H * 0.25, "Cycle day")
+    tw = c.stringWidth("Cycle day", FONT_REGULAR, 5.5)
+    c.drawString(x + label_col_w - tw - 4, y_bottom + _XAXIS_CD_H * 0.25, "Cycle day")
 
     if compr:
         _, gap_cd_set, cd_to_cx, comp_pills, cdw_eff = compr
@@ -338,7 +342,7 @@ def _draw_xaxis_bar(c: rl_canvas.Canvas, x: float, y_bottom: float,
             c.setLineWidth(0.3)
             c.line(pdf_left,      y_bottom, pdf_left,      y_top)
             c.line(pdf_left + pw, y_bottom, pdf_left + pw, y_top)
-            text = f"· {n_days}d gap ·"
+            text = f"· {n_days}d no tests ·"
             c.setFont(FONT_REGULAR, 5.0)
             c.setFillColor(_C_GRAY)
             tw = c.stringWidth(text, FONT_REGULAR, 5.0)
@@ -523,7 +527,8 @@ def _draw_category(c: rl_canvas.Canvas, x: float, y_top: float,
 
     c.setFont(FONT_BOLD, 7)
     c.setFillColor(_C_DARK)
-    c.drawString(x + 4, y_top - _CAT_HDR_H + 4, cat["name"])
+    tw = c.stringWidth(cat["name"], FONT_BOLD, 7)
+    c.drawString(x + label_col_w - tw - 4, y_top - _CAT_HDR_H + 4, cat["name"])
 
     y = y_top - _CAT_HDR_H
     fs_sub = 5.5 if mode == PORTRAIT else 6.5
@@ -532,7 +537,8 @@ def _draw_category(c: rl_canvas.Canvas, x: float, y_top: float,
         sub_label = row_def[0]
         c.setFont(FONT_REGULAR, fs_sub)
         c.setFillColor(_C_LGRAY)
-        c.drawString(x + 4, y - row_h * 0.5 - 1, sub_label)
+        tw = c.stringWidth(sub_label, FONT_REGULAR, fs_sub)
+        c.drawString(x + label_col_w - tw - 4, y - row_h * 0.5 - 1, sub_label)
         _draw_standard_row(c, x, y, row_def, cycle, start_cd, end_cd,
                            cell_w, row_h, mode, label_col_w, content_w, compr=compr)
         y -= row_h
@@ -559,6 +565,18 @@ def _draw_preg_badge(c, x: float, y_center: float, n_days: int, is_current: bool
     c.drawString(x + 7, y_center - 3.5, text)
 
 
+def _draw_no_symptoms_bar(c: rl_canvas.Canvas, x: float, y: float, w: float) -> None:
+    """Draw a light-gray notice bar. y is the top edge in ReportLab coords."""
+    bar_h = 30.0
+    c.setFillColor(Color(0.96, 0.96, 0.96))
+    c.roundRect(x, y - bar_h, w, bar_h, 4, fill=1, stroke=0)
+    text = "No Symptoms Logged in this Cycle"
+    c.setFont(FONT_REGULAR, 9)
+    c.setFillColor(Color(0.45, 0.45, 0.45))
+    tw = c.stringWidth(text, FONT_REGULAR, 9)
+    c.drawString(x + (w - tw) / 2, y - bar_h / 2 - 3, text)
+
+
 # ── Page renderer ──────────────────────────────────────────────────────────────
 
 def _render_symptom_page(
@@ -579,6 +597,8 @@ def _render_symptom_page(
     label_col_w: float,
     compr=None,
     preg_badge: tuple | None = None,  # (badge_x, badge_y_center, n_days, is_current)
+    show_year: bool = False,
+    is_current_cycle: bool = False,
 ) -> list[dict]:
     y_content_top = page_h - content_top
     y_footer_top  = page_h - footer_from_top
@@ -587,19 +607,21 @@ def _render_symptom_page(
 
     # ── Cycle label + hormone chart ──────────────────────────────────────────
     if show_chart:
-        s_date   = _fmt_date(cycle.start_date)
-        e_date   = _fmt_date(cycle.end_date)
+        s_date   = _fmt_date(cycle.start_date, show_year)
+        e_date   = _fmt_date(cycle.end_date, show_year)
         label    = f"Cycle  {s_date} – {e_date}"
         if cycle.is_pregnancy:
             label += "  •  Pregnancy"
-        days_str = f"{cycle.cycle_length} days"
+        if is_current_cycle:
+            label += "  ·  Ongoing Cycle"
+        days_str = "" if is_current_cycle else f"{cycle.cycle_length} days"
 
         label_y = y - _CHART_LABEL_H + 3
-        c.setFont(FONT_BOLD, 8)
+        c.setFont(FONT_BOLD, _CYCLE_LABEL_FS)
         c.setFillColor(_C_DARK)
         c.drawString(MARGIN, label_y, label)
-        c.setFont(FONT_REGULAR, 8)
-        days_w = c.stringWidth(days_str, FONT_REGULAR, 8)
+        c.setFont(FONT_REGULAR, _CYCLE_LABEL_FS)
+        days_w = c.stringWidth(days_str, FONT_REGULAR, _CYCLE_LABEL_FS)
         c.drawString(MARGIN + content_w - days_w, label_y, days_str)
         y -= _CHART_LABEL_H
 
@@ -637,18 +659,6 @@ def _render_symptom_page(
         if preg_badge is not None:
             bx, by, nd, is_cur = preg_badge
             _draw_preg_badge(c, bx, by, nd, is_cur)
-
-        # "Hormones chart" rotated label
-        c.saveState()
-        chart_center = chart_y_bottom + CHART_IMG_H / 2
-        c.translate(31, chart_center)
-        c.rotate(90)
-        c.setFont(FONT_REGULAR, 6.5)
-        c.setFillColor(_C_LGRAY)
-        hl = "Hormones chart"
-        hw = c.stringWidth(hl, FONT_REGULAR, 6.5)
-        c.drawString(-hw / 2, -2.5, hl)
-        c.restoreState()
 
         y -= CHART_IMG_H + 4
 
@@ -702,6 +712,7 @@ def render_symptom_logs(
     cycles: list[Cycle],
     orientation: OrientationResult,
     page_tracker,
+    multi_year: bool = False,
 ) -> None:
     from ..pdf_builder import PageTracker
 
@@ -725,13 +736,12 @@ def render_symptom_logs(
     label_col_w = content_w - axis_cds * cell_w
 
     for cycle in sorted_cycles:
-        is_cur_preg = (cycle.is_pregnancy and cycle == last_cycle)
+        is_current = (cycle == last_cycle)
+        is_cur_preg = (cycle.is_pregnancy and is_current)
         active_cats = [
             cat for cat in SYMPTOM_CATEGORIES
             if _category_has_data(cat, cycle)
         ]
-        if not active_cats:
-            continue
 
         if orientation.mode == LANDSCAPE:
             chart_chunks = get_dynamic_chunks_s4(cycle)
@@ -756,6 +766,38 @@ def render_symptom_logs(
                 for cs, ce in chart_chunks
                 if cs <= preg_end
             ]
+
+        # No symptom data for this cycle: show chart + notice bar, skip grid
+        if not active_cats:
+            page_tracker.new_page(c, mode, SECTION_NAME)
+            cs, ce = chart_chunks[0]
+            compr = _get_compr(cycle, cs, ce, label_col_w, content_w)
+            _y = page_h - content_top
+            _label = f"Cycle  {_fmt_date(cycle.start_date, multi_year)} – {_fmt_date(cycle.end_date, multi_year)}"
+            if is_current:
+                _label += "  ·  Ongoing Cycle"
+            _days  = "" if is_current else f"{cycle.cycle_length} days"
+            _ly    = _y - _CHART_LABEL_H + 3
+            c.setFont(FONT_BOLD, _CYCLE_LABEL_FS)
+            c.setFillColor(_C_DARK)
+            c.drawString(MARGIN, _ly, _label)
+            c.setFont(FONT_REGULAR, _CYCLE_LABEL_FS)
+            _dw = c.stringWidth(_days, FONT_REGULAR, _CYCLE_LABEL_FS)
+            c.drawString(MARGIN + content_w - _dw, _ly, _days)
+            _y -= _CHART_LABEL_H
+            _kw = dict(cycle=cycle, start_cd=cs, end_cd=ce,
+                       axis_cds=orientation.axis_cds, fig_width_pt=content_w,
+                       is_pregnancy=cycle.is_pregnancy, cd_width=cell_w)
+            if compr:
+                _png = render_hormone_chart(**_kw, cd1_center_x=label_col_w,
+                                            compress_gaps=True, gap_pill_width=_GAP_PILL_W,
+                                            forced_gap_ranges=compr[0])
+            else:
+                _png = render_hormone_chart(**_kw, cd1_center_x=label_col_w + cell_w / 2)
+            _embed_chart(c, _png, MARGIN, _y - CHART_IMG_H, content_w, CHART_IMG_H)
+            _y -= CHART_IMG_H + 10
+            _draw_no_symptoms_bar(c, MARGIN, _y, content_w)
+            continue
 
         last_chunk_pair = chart_chunks[-1] if chart_chunks else None
 
@@ -808,6 +850,8 @@ def render_symptom_logs(
                 label_col_w=label_col_w,
                 compr=compr,
                 preg_badge=preg_badge,
+                show_year=multi_year,
+                is_current_cycle=is_current,
             )
 
             while remaining_cats:
@@ -829,4 +873,6 @@ def render_symptom_logs(
                     cell_w=cell_w,
                     label_col_w=label_col_w,
                     compr=compr,
+                    show_year=multi_year,
+                    is_current_cycle=is_current,
                 )

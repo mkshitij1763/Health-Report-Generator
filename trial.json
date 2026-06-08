@@ -1,0 +1,3064 @@
+{
+  "user": {
+    "user_id": 999001,
+    "generated_date": "2026-05-20"
+  },
+  "cycles": [
+    {
+      "cycle_id": "c1",
+      "start_date": "2024-01-01",
+      "end_date": "2024-06-25",
+      "cycle_length": 177,
+      "is_pregnancy": false,
+      "pregnancy_confirmed_cd": null,
+      "hormone_readings": [
+        {
+          "cycle_day": 1,
+          "date": "2024-01-01",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 2,
+          "date": "2024-01-02",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 3,
+          "date": "2024-01-03",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 4,
+          "date": "2024-01-04",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 5,
+          "date": "2024-01-05",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 122,
+          "date": "2024-05-01",
+          "time": "13:39",
+          "fertility": "low",
+          "e3g": 96.46,
+          "pdg": 0.75,
+          "lh": 0.6,
+          "fsh": 1.62,
+          "bbt": 97.4
+        },
+        {
+          "cycle_day": 124,
+          "date": "2024-05-03",
+          "time": "13:42",
+          "fertility": "low",
+          "e3g": 10.01,
+          "pdg": 0.13,
+          "lh": 0.07,
+          "fsh": 2.05,
+          "bbt": 97.3
+        },
+        {
+          "cycle_day": 125,
+          "date": "2024-05-04",
+          "time": "13:06",
+          "fertility": "low",
+          "e3g": 48.75,
+          "pdg": 1.31,
+          "lh": 0.58,
+          "fsh": 3.78,
+          "bbt": 97.5
+        },
+        {
+          "cycle_day": 126,
+          "date": "2024-05-05",
+          "time": "12:50",
+          "fertility": "low",
+          "e3g": 111.41,
+          "pdg": 0.98,
+          "lh": 0.88,
+          "fsh": 2.39,
+          "bbt": 97.4
+        },
+        {
+          "cycle_day": 128,
+          "date": "2024-05-07",
+          "time": "13:27",
+          "fertility": "low",
+          "e3g": 60.43,
+          "pdg": 1.25,
+          "lh": 1.01,
+          "fsh": 1.79,
+          "bbt": 97.6
+        },
+        {
+          "cycle_day": 131,
+          "date": "2024-05-10",
+          "time": "12:12",
+          "fertility": "low",
+          "e3g": 33.14,
+          "pdg": 0.48,
+          "lh": 0.06,
+          "fsh": 1.89,
+          "bbt": 97.3
+        },
+        {
+          "cycle_day": 132,
+          "date": "2024-05-11",
+          "time": "12:51",
+          "fertility": "low",
+          "e3g": 57.95,
+          "pdg": 1.1,
+          "lh": 0.1,
+          "fsh": 1.4,
+          "bbt": 97.5
+        },
+        {
+          "cycle_day": 136,
+          "date": "2024-05-15",
+          "time": "12:38",
+          "fertility": "low",
+          "e3g": 48.86,
+          "pdg": 0.98,
+          "lh": 0.37,
+          "fsh": 1.63,
+          "bbt": 97.4
+        },
+        {
+          "cycle_day": 138,
+          "date": "2024-05-17",
+          "time": "13:41",
+          "fertility": "low",
+          "e3g": 26.88,
+          "pdg": 0.67,
+          "lh": 1.9,
+          "fsh": 2.96,
+          "bbt": 97.3
+        },
+        {
+          "cycle_day": 140,
+          "date": "2024-05-19",
+          "time": "22:57",
+          "fertility": "low",
+          "e3g": 46.29,
+          "pdg": 0.13,
+          "lh": 0.1,
+          "fsh": 3.62,
+          "bbt": 97.4
+        },
+        {
+          "cycle_day": 141,
+          "date": "2024-05-20",
+          "time": "00:23",
+          "fertility": "low",
+          "e3g": 75.5,
+          "pdg": 1.66,
+          "lh": 0.08,
+          "fsh": 2.03,
+          "bbt": 97.5
+        },
+        {
+          "cycle_day": 142,
+          "date": "2024-05-21",
+          "time": "22:53",
+          "fertility": "low",
+          "e3g": 11.25,
+          "pdg": 0.61,
+          "lh": 0.09,
+          "fsh": 3.7,
+          "bbt": 97.6
+        },
+        {
+          "cycle_day": 143,
+          "date": "2024-05-22",
+          "time": "23:22",
+          "fertility": "low",
+          "e3g": 5.33,
+          "pdg": 0.15,
+          "lh": 0.29,
+          "fsh": 1.49,
+          "bbt": 97.4
+        },
+        {
+          "cycle_day": 145,
+          "date": "2024-05-24",
+          "time": "23:59",
+          "fertility": "low",
+          "e3g": 28.93,
+          "pdg": 0.73,
+          "lh": 0.69,
+          "fsh": 2.07,
+          "bbt": 97.5
+        },
+        {
+          "cycle_day": 151,
+          "date": "2024-05-30",
+          "time": "12:20",
+          "fertility": "high",
+          "e3g": 78.84,
+          "pdg": 0.15,
+          "lh": 0.08,
+          "fsh": 5.28,
+          "bbt": 97.6
+        },
+        {
+          "cycle_day": 152,
+          "date": "2024-05-31",
+          "time": "12:53",
+          "fertility": "high",
+          "e3g": 105.25,
+          "pdg": 0.8,
+          "lh": 0.56,
+          "fsh": 1.26,
+          "bbt": 97.7
+        },
+        {
+          "cycle_day": 153,
+          "date": "2024-06-01",
+          "time": "12:30",
+          "fertility": "peak",
+          "e3g": 54.73,
+          "pdg": 1.15,
+          "lh": 2.98,
+          "fsh": 2.35,
+          "bbt": 97.5
+        },
+        {
+          "cycle_day": 154,
+          "date": "2024-06-02",
+          "time": "12:20",
+          "fertility": "high",
+          "e3g": 31.45,
+          "pdg": 0.13,
+          "lh": 3.15,
+          "fsh": 3.1,
+          "bbt": 97.3
+        },
+        {
+          "cycle_day": 155,
+          "date": "2024-06-03",
+          "time": "11:22",
+          "fertility": "low",
+          "e3g": 59.27,
+          "pdg": 0.91,
+          "lh": 1.24,
+          "fsh": 1.77,
+          "bbt": 97.1
+        },
+        {
+          "cycle_day": 156,
+          "date": "2024-06-04",
+          "time": "12:20",
+          "fertility": "peak",
+          "e3g": 54.13,
+          "pdg": 0.1,
+          "lh": 4.3,
+          "fsh": 2.35,
+          "bbt": 97.0
+        },
+        {
+          "cycle_day": 157,
+          "date": "2024-06-05",
+          "time": "13:09",
+          "fertility": "high",
+          "e3g": 80.55,
+          "pdg": 1.39,
+          "lh": 6.08,
+          "fsh": 2.47,
+          "bbt": 97.8
+        },
+        {
+          "cycle_day": 158,
+          "date": "2024-06-06",
+          "time": "12:20",
+          "fertility": "low",
+          "e3g": 85.27,
+          "pdg": 0.24,
+          "lh": 0.08,
+          "fsh": 2.96,
+          "bbt": 98.0
+        },
+        {
+          "cycle_day": 159,
+          "date": "2024-06-07",
+          "time": "11:36",
+          "fertility": "low",
+          "e3g": 114.08,
+          "pdg": 0.47,
+          "lh": 1.31,
+          "fsh": 1.98,
+          "bbt": 98.1
+        },
+        {
+          "cycle_day": 160,
+          "date": "2024-06-08",
+          "time": "12:16",
+          "fertility": "low",
+          "e3g": 130.34,
+          "pdg": 0.46,
+          "lh": 0.07,
+          "fsh": 2.56,
+          "bbt": 98.2
+        },
+        {
+          "cycle_day": 161,
+          "date": "2024-06-09",
+          "time": "13:15",
+          "fertility": "low",
+          "e3g": 72.28,
+          "pdg": 0.8,
+          "lh": 0.37,
+          "fsh": 1.98,
+          "bbt": 98.1
+        },
+        {
+          "cycle_day": 164,
+          "date": "2024-06-12",
+          "time": "23:15",
+          "fertility": "low",
+          "e3g": 9.42,
+          "pdg": 0.15,
+          "lh": 0.93,
+          "fsh": 2.4,
+          "bbt": 98.0
+        },
+        {
+          "cycle_day": 166,
+          "date": "2024-06-14",
+          "time": "12:53",
+          "fertility": "low",
+          "e3g": 68.19,
+          "pdg": 0.54,
+          "lh": 0.07,
+          "fsh": 0.71,
+          "bbt": 98.1
+        },
+        {
+          "cycle_day": 173,
+          "date": "2024-06-21",
+          "time": "21:08",
+          "fertility": "low",
+          "e3g": 145.26,
+          "pdg": 1.32,
+          "lh": 5.91,
+          "fsh": 4.05,
+          "bbt": 98.2
+        },
+        {
+          "cycle_day": 173,
+          "date": "2024-06-21",
+          "time": "21:08",
+          "fertility": "low",
+          "e3g": 145.26,
+          "pdg": 1.32,
+          "lh": 5.91,
+          "fsh": 4.05,
+          "bbt": 98.2
+        },
+        {
+          "cycle_day": 174,
+          "date": "2024-06-22",
+          "time": "10:44",
+          "fertility": "low",
+          "e3g": 148.56,
+          "pdg": 1.2,
+          "lh": 5.06,
+          "fsh": 2.51,
+          "bbt": 98.1
+        },
+        {
+          "cycle_day": 175,
+          "date": "2024-06-23",
+          "time": "13:23",
+          "fertility": "low",
+          "e3g": 105.13,
+          "pdg": 1.5,
+          "lh": 6.82,
+          "fsh": 2.19,
+          "bbt": 98.0
+        },
+        {
+          "cycle_day": 176,
+          "date": "2024-06-24",
+          "time": "12:25",
+          "fertility": "low",
+          "e3g": 99.47,
+          "pdg": 1.58,
+          "lh": 0.09,
+          "fsh": 0.29,
+          "bbt": 98.1
+        },
+        {
+          "cycle_day": 177,
+          "date": "2024-06-25",
+          "time": "10:32",
+          "fertility": "low",
+          "e3g": 89.42,
+          "pdg": 1.17,
+          "lh": 0.06,
+          "fsh": 0.99,
+          "bbt": 98.0
+        }
+      ],
+      "symptom_logs": [
+        {
+          "cycle_day": 1,
+          "date": "2024-01-01",
+          "flow": "heavy"
+        },
+        {
+          "cycle_day": 2,
+          "date": "2024-01-02",
+          "flow": "heavy"
+        },
+        {
+          "cycle_day": 3,
+          "date": "2024-01-03",
+          "flow": "medium"
+        },
+        {
+          "cycle_day": 4,
+          "date": "2024-01-04",
+          "flow": "light"
+        },
+        {
+          "cycle_day": 5,
+          "date": "2024-01-05",
+          "flow": "spotting"
+        },
+        {
+          "cycle_day": 122,
+          "date": "2024-05-01",
+          "mood": [
+            "irritated"
+          ],
+          "sex": "unprotected",
+          "symptoms": [
+            "bloating"
+          ]
+        },
+        {
+          "cycle_day": 124,
+          "date": "2024-05-03",
+          "mood": [
+            "irritated",
+            "anxious"
+          ],
+          "pelvic_pain": "light",
+          "symptoms": [
+            "cramps",
+            "headache",
+            "fatigue",
+            "nausea"
+          ]
+        },
+        {
+          "cycle_day": 125,
+          "date": "2024-05-04",
+          "pelvic_pain": "light",
+          "sex": "didn't_have_sex",
+          "sex_drive": "low_drive",
+          "symptoms": [
+            "cramps",
+            "headache",
+            "acne",
+            "nausea"
+          ],
+          "vaginal_discharge": "no_discharge"
+        },
+        {
+          "cycle_day": 126,
+          "date": "2024-05-05",
+          "mood": [
+            "irritated"
+          ],
+          "pelvic_pain": "light",
+          "sex": "didn't_have_sex",
+          "symptoms": [
+            "cramps",
+            "cramps",
+            "acne"
+          ],
+          "vaginal_discharge": "creamy"
+        },
+        {
+          "cycle_day": 128,
+          "date": "2024-05-07",
+          "sex": "unprotected",
+          "sex_drive": "neutral",
+          "symptoms": [
+            "acne",
+            "hair_loss",
+            "backache"
+          ]
+        },
+        {
+          "cycle_day": 131,
+          "date": "2024-05-10",
+          "sex": "unprotected",
+          "vaginal_discharge": "creamy"
+        },
+        {
+          "cycle_day": 132,
+          "date": "2024-05-11",
+          "symptoms": [
+            "acne"
+          ],
+          "vaginal_discharge": "watery"
+        },
+        {
+          "cycle_day": 136,
+          "date": "2024-05-15",
+          "pelvic_pain": "light",
+          "sex": "unprotected",
+          "sex_drive": "high_drive",
+          "symptoms": [
+            "cramps",
+            "acne",
+            "insomnia"
+          ],
+          "vaginal_discharge": "creamy"
+        },
+        {
+          "cycle_day": 138,
+          "date": "2024-05-17",
+          "mood": [
+            "low_energy"
+          ],
+          "pelvic_pain": "light",
+          "sex": "didn't_have_sex",
+          "sex_drive": "neutral",
+          "symptoms": [
+            "cramps",
+            "hair_loss"
+          ],
+          "vaginal_discharge": "watery"
+        },
+        {
+          "cycle_day": 140,
+          "date": "2024-05-19"
+        },
+        {
+          "cycle_day": 141,
+          "date": "2024-05-20",
+          "mood": [
+            "calm"
+          ],
+          "pelvic_pain": "light",
+          "sex": "didn't_have_sex",
+          "sex_drive": "neutral",
+          "symptoms": [
+            "cramps",
+            "acne",
+            "hair_loss"
+          ],
+          "vaginal_discharge": "eggwhite"
+        },
+        {
+          "cycle_day": 142,
+          "date": "2024-05-21"
+        },
+        {
+          "cycle_day": 143,
+          "date": "2024-05-22",
+          "mood": [
+            "low_energy",
+            "irritated"
+          ],
+          "pelvic_pain": "none",
+          "sex": "didn't_have_sex",
+          "sex_drive": "low_drive",
+          "symptoms": [
+            "acne",
+            "hair_loss",
+            "backache",
+            "insomnia"
+          ],
+          "vaginal_discharge": "creamy"
+        },
+        {
+          "cycle_day": 145,
+          "date": "2024-05-24"
+        },
+        {
+          "cycle_day": 151,
+          "date": "2024-05-30",
+          "sex_drive": "neutral",
+          "symptoms": [
+            "acne",
+            "fatigue",
+            "diarrhea"
+          ],
+          "vaginal_discharge": "eggwhite"
+        },
+        {
+          "cycle_day": 152,
+          "date": "2024-05-31"
+        },
+        {
+          "cycle_day": 153,
+          "date": "2024-06-01",
+          "mood": [
+            "anxious"
+          ],
+          "symptoms": [
+            "headache",
+            "acne"
+          ],
+          "vaginal_discharge": "eggwhite"
+        },
+        {
+          "cycle_day": 154,
+          "date": "2024-06-02"
+        },
+        {
+          "cycle_day": 155,
+          "date": "2024-06-03",
+          "vaginal_discharge": "eggwhite"
+        },
+        {
+          "cycle_day": 156,
+          "date": "2024-06-04",
+          "symptoms": [
+            "tender_breasts",
+            "headache",
+            "fatigue"
+          ]
+        },
+        {
+          "cycle_day": 157,
+          "date": "2024-06-05",
+          "sex_drive": "high_drive",
+          "vaginal_discharge": "eggwhite"
+        },
+        {
+          "cycle_day": 158,
+          "date": "2024-06-06"
+        },
+        {
+          "cycle_day": 159,
+          "date": "2024-06-07"
+        },
+        {
+          "cycle_day": 160,
+          "date": "2024-06-08"
+        },
+        {
+          "cycle_day": 161,
+          "date": "2024-06-09",
+          "sex": "unprotected",
+          "symptoms": [
+            "tender_breasts",
+            "backache",
+            "diarrhea"
+          ],
+          "vaginal_discharge": "eggwhite"
+        },
+        {
+          "cycle_day": 164,
+          "date": "2024-06-12"
+        },
+        {
+          "cycle_day": 166,
+          "date": "2024-06-14",
+          "sex": "unprotected"
+        },
+        {
+          "cycle_day": 173,
+          "date": "2024-06-21",
+          "mood": [
+            "irritated",
+            "irritated"
+          ],
+          "pelvic_pain": "light",
+          "symptoms": [
+            "cramps",
+            "headache",
+            "fatigue",
+            "nausea",
+            "cramps",
+            "headache",
+            "fatigue",
+            "nausea"
+          ]
+        },
+        {
+          "cycle_day": 174,
+          "date": "2024-06-22",
+          "pelvic_pain": "moderate",
+          "symptoms": [
+            "cramps",
+            "nausea",
+            "diarrhea"
+          ]
+        },
+        {
+          "cycle_day": 175,
+          "date": "2024-06-23"
+        },
+        {
+          "cycle_day": 176,
+          "date": "2024-06-24"
+        },
+        {
+          "cycle_day": 177,
+          "date": "2024-06-25",
+          "vaginal_discharge": "creamy"
+        }
+      ]
+    },
+    {
+      "cycle_id": "c2",
+      "start_date": "2024-06-26",
+      "end_date": "2024-07-29",
+      "cycle_length": 34,
+      "is_pregnancy": true,
+      "pregnancy_confirmed_cd": 26,
+      "hormone_readings": [
+        {
+          "cycle_day": 1,
+          "date": "2024-06-26",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 2,
+          "date": "2024-06-27",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 3,
+          "date": "2024-06-28",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 4,
+          "date": "2024-06-29",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 5,
+          "date": "2024-06-30",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 6,
+          "date": "2024-07-01",
+          "time": "11:22",
+          "fertility": "low",
+          "e3g": 47.15,
+          "pdg": 0.78,
+          "lh": 0.1,
+          "fsh": 0.56,
+          "bbt": null
+        },
+        {
+          "cycle_day": 6,
+          "date": "2024-07-01",
+          "time": "11:22",
+          "fertility": "low",
+          "e3g": 47.15,
+          "pdg": 0.78,
+          "lh": 0.1,
+          "fsh": 0.56,
+          "bbt": null
+        },
+        {
+          "cycle_day": 7,
+          "date": "2024-07-02",
+          "time": "12:33",
+          "fertility": "low",
+          "e3g": 146.8,
+          "pdg": 3.11,
+          "lh": 0.08,
+          "fsh": 0.05,
+          "bbt": null
+        },
+        {
+          "cycle_day": 8,
+          "date": "2024-07-03",
+          "time": "11:09",
+          "fertility": "low",
+          "e3g": 91.17,
+          "pdg": 1.72,
+          "lh": 0.06,
+          "fsh": 0.85,
+          "bbt": null
+        },
+        {
+          "cycle_day": 9,
+          "date": "2024-07-04",
+          "time": "11:04",
+          "fertility": "low",
+          "e3g": 74.91,
+          "pdg": 0.9,
+          "lh": 0.08,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 10,
+          "date": "2024-07-05",
+          "time": "10:55",
+          "fertility": "high",
+          "e3g": 103.15,
+          "pdg": 1.66,
+          "lh": 0.1,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 11,
+          "date": "2024-07-06",
+          "time": "11:59",
+          "fertility": "high",
+          "e3g": 171.05,
+          "pdg": 1.79,
+          "lh": 0.09,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 12,
+          "date": "2024-07-07",
+          "time": "12:10",
+          "fertility": "peak",
+          "e3g": 158,
+          "pdg": 1.19,
+          "lh": 2.17,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 13,
+          "date": "2024-07-08",
+          "time": "11:19",
+          "fertility": "high",
+          "e3g": 217.25,
+          "pdg": 0.75,
+          "lh": 1.03,
+          "fsh": 0.95,
+          "bbt": null
+        },
+        {
+          "cycle_day": 14,
+          "date": "2024-07-09",
+          "time": "11:42",
+          "fertility": "peak",
+          "e3g": 361.93,
+          "pdg": 3.26,
+          "lh": 7.52,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 15,
+          "date": "2024-07-10",
+          "time": "11:37",
+          "fertility": "high",
+          "e3g": 283.76,
+          "pdg": 1.82,
+          "lh": 5.14,
+          "fsh": 1.79,
+          "bbt": null
+        },
+        {
+          "cycle_day": 16,
+          "date": "2024-07-11",
+          "time": "13:29",
+          "fertility": "low",
+          "e3g": 158.04,
+          "pdg": 2.7,
+          "lh": 17.07,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 17,
+          "date": "2024-07-12",
+          "time": "12:21",
+          "fertility": "low",
+          "e3g": 299.12,
+          "pdg": 3.05,
+          "lh": 6.58,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 18,
+          "date": "2024-07-13",
+          "time": "12:21",
+          "fertility": "low",
+          "e3g": 489.86,
+          "pdg": 17.92,
+          "lh": 13.61,
+          "fsh": 0.08,
+          "bbt": null
+        }
+      ],
+      "symptom_logs": [
+        {
+          "cycle_day": 1,
+          "date": "2024-06-26",
+          "flow": "heavy"
+        },
+        {
+          "cycle_day": 2,
+          "date": "2024-06-27",
+          "flow": "heavy"
+        },
+        {
+          "cycle_day": 3,
+          "date": "2024-06-28",
+          "flow": "medium"
+        },
+        {
+          "cycle_day": 4,
+          "date": "2024-06-29",
+          "flow": "light"
+        },
+        {
+          "cycle_day": 5,
+          "date": "2024-06-30",
+          "flow": "spotting"
+        },
+        {
+          "cycle_day": 10,
+          "date": "2024-07-05",
+          "sex": "didn't_have_sex"
+        },
+        {
+          "cycle_day": 11,
+          "date": "2024-07-06",
+          "orgasm": "had_orgasm",
+          "sex": "unprotected"
+        },
+        {
+          "cycle_day": 13,
+          "date": "2024-07-08",
+          "orgasm": "no_orgasm",
+          "sex": "unprotected"
+        }
+      ]
+    },
+    {
+      "cycle_id": "c3",
+      "start_date": "2024-07-30",
+      "end_date": "2024-11-28",
+      "cycle_length": 122,
+      "is_pregnancy": false,
+      "pregnancy_confirmed_cd": 65,
+      "hormone_readings": [
+        {
+          "cycle_day": 1,
+          "date": "2024-07-30",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 2,
+          "date": "2024-07-31",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 3,
+          "date": "2024-08-01",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 4,
+          "date": "2024-08-02",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 5,
+          "date": "2024-08-03",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 8,
+          "date": "2024-08-06",
+          "time": "16:13",
+          "fertility": "low",
+          "e3g": 8.76,
+          "pdg": 0.11,
+          "lh": 0.07,
+          "fsh": 2.33,
+          "bbt": null
+        },
+        {
+          "cycle_day": 9,
+          "date": "2024-08-07",
+          "time": "12:34",
+          "fertility": "low",
+          "e3g": 7.66,
+          "pdg": 0.14,
+          "lh": 0.08,
+          "fsh": 1.75,
+          "bbt": null
+        },
+        {
+          "cycle_day": 9,
+          "date": "2024-08-07",
+          "time": "12:34",
+          "fertility": "low",
+          "e3g": 7.66,
+          "pdg": 0.14,
+          "lh": 0.08,
+          "fsh": 1.75,
+          "bbt": null
+        },
+        {
+          "cycle_day": 10,
+          "date": "2024-08-08",
+          "time": "11:56",
+          "fertility": "low",
+          "e3g": 83.96,
+          "pdg": 0.87,
+          "lh": 0.09,
+          "fsh": 1.05,
+          "bbt": null
+        },
+        {
+          "cycle_day": 11,
+          "date": "2024-08-09",
+          "time": "12:48",
+          "fertility": "low",
+          "e3g": 69.95,
+          "pdg": 0.91,
+          "lh": 0.09,
+          "fsh": 1.39,
+          "bbt": null
+        },
+        {
+          "cycle_day": 12,
+          "date": "2024-08-10",
+          "time": "14:12",
+          "fertility": "low",
+          "e3g": 42.57,
+          "pdg": 0.1,
+          "lh": 0.06,
+          "fsh": 0.21,
+          "bbt": null
+        },
+        {
+          "cycle_day": 13,
+          "date": "2024-08-11",
+          "time": "18:22",
+          "fertility": "low",
+          "e3g": 17.71,
+          "pdg": 0.12,
+          "lh": 0.07,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 14,
+          "date": "2024-08-12",
+          "time": "11:22",
+          "fertility": "high",
+          "e3g": 51.69,
+          "pdg": 0.13,
+          "lh": 0.08,
+          "fsh": 0.55,
+          "bbt": null
+        },
+        {
+          "cycle_day": 29,
+          "date": "2024-08-27",
+          "time": "10:30",
+          "fertility": "low",
+          "e3g": 51.48,
+          "pdg": 40,
+          "lh": 0.71,
+          "fsh": 2.84,
+          "bbt": null
+        },
+        {
+          "cycle_day": 57,
+          "date": "2024-09-24",
+          "time": "10:15",
+          "fertility": "peak",
+          "e3g": 198.89,
+          "pdg": 31.96,
+          "lh": 8.89,
+          "fsh": 0.1,
+          "bbt": null
+        },
+        {
+          "cycle_day": 61,
+          "date": "2024-09-28",
+          "time": "16:35",
+          "fertility": "peak",
+          "e3g": 178.74,
+          "pdg": 40,
+          "lh": 40,
+          "fsh": 0.05,
+          "bbt": null
+        },
+        {
+          "cycle_day": 62,
+          "date": "2024-09-29",
+          "time": "12:04",
+          "fertility": "high",
+          "e3g": 184.24,
+          "pdg": 40,
+          "lh": 40,
+          "fsh": 0.13,
+          "bbt": null
+        },
+        {
+          "cycle_day": 65,
+          "date": "2024-10-02",
+          "time": "11:31",
+          "fertility": "ovulation",
+          "e3g": 191.67,
+          "pdg": 23.97,
+          "lh": 40,
+          "fsh": 0.07,
+          "bbt": null
+        }
+      ],
+      "symptom_logs": [
+        
+      ]
+    },
+    {
+      "cycle_id": "c4",
+      "start_date": "2024-11-29",
+      "end_date": "2025-02-06",
+      "cycle_length": 70,
+      "is_pregnancy": false,
+      "pregnancy_confirmed_cd": 17,
+      "hormone_readings": [
+        {
+          "cycle_day": 1,
+          "date": "2024-11-29",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 2,
+          "date": "2024-11-30",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 3,
+          "date": "2024-12-01",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 4,
+          "date": "2024-12-02",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 5,
+          "date": "2024-12-03",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 6,
+          "date": "2024-12-04",
+          "time": "10:21",
+          "fertility": "low",
+          "e3g": 63.87,
+          "pdg": 2.17,
+          "lh": 0.06,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 7,
+          "date": "2024-12-05",
+          "time": "10:25",
+          "fertility": "low",
+          "e3g": 90.44,
+          "pdg": 3.57,
+          "lh": 0.09,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 8,
+          "date": "2024-12-06",
+          "time": "13:52",
+          "fertility": "low",
+          "e3g": 88.96,
+          "pdg": 2.13,
+          "lh": 0.05,
+          "fsh": 0.05,
+          "bbt": null
+        },
+        {
+          "cycle_day": 9,
+          "date": "2024-12-07",
+          "time": "13:30",
+          "fertility": "low",
+          "e3g": 137.37,
+          "pdg": 3.03,
+          "lh": 0.09,
+          "fsh": 0.48,
+          "bbt": null
+        },
+        {
+          "cycle_day": 10,
+          "date": "2024-12-08",
+          "time": "14:10",
+          "fertility": "low",
+          "e3g": 174.86,
+          "pdg": 3.98,
+          "lh": 0.44,
+          "fsh": 0.59,
+          "bbt": null
+        },
+        {
+          "cycle_day": 11,
+          "date": "2024-12-09",
+          "time": "10:23",
+          "fertility": "high",
+          "e3g": 95.71,
+          "pdg": 2.27,
+          "lh": 0.05,
+          "fsh": 1.14,
+          "bbt": null
+        },
+        {
+          "cycle_day": 12,
+          "date": "2024-12-10",
+          "time": "10:18",
+          "fertility": "high",
+          "e3g": 148.57,
+          "pdg": 2.09,
+          "lh": 0.08,
+          "fsh": 0.6,
+          "bbt": null
+        },
+        {
+          "cycle_day": 13,
+          "date": "2024-12-11",
+          "time": "10:16",
+          "fertility": "high",
+          "e3g": 237.97,
+          "pdg": 2.11,
+          "lh": 0.08,
+          "fsh": 0.58,
+          "bbt": null
+        },
+        {
+          "cycle_day": 14,
+          "date": "2024-12-12",
+          "time": "11:33",
+          "fertility": "peak",
+          "e3g": 326.48,
+          "pdg": 2.88,
+          "lh": 23.39,
+          "fsh": 3.93,
+          "bbt": null
+        },
+        {
+          "cycle_day": 15,
+          "date": "2024-12-13",
+          "time": "11:18",
+          "fertility": "high",
+          "e3g": 242.46,
+          "pdg": 4.16,
+          "lh": 0.58,
+          "fsh": 0.96,
+          "bbt": null
+        },
+        {
+          "cycle_day": 16,
+          "date": "2024-12-14",
+          "time": "11:21",
+          "fertility": "low",
+          "e3g": 294.94,
+          "pdg": 8.57,
+          "lh": 0.1,
+          "fsh": 0.48,
+          "bbt": null
+        },
+        {
+          "cycle_day": 17,
+          "date": "2024-12-15",
+          "time": "14:06",
+          "fertility": "ovulation",
+          "e3g": 195.03,
+          "pdg": 7.89,
+          "lh": 0.09,
+          "fsh": 0.45,
+          "bbt": null
+        },
+        {
+          "cycle_day": 18,
+          "date": "2024-12-16",
+          "time": "14:47",
+          "fertility": "low",
+          "e3g": 170.83,
+          "pdg": 8.97,
+          "lh": 0.09,
+          "fsh": 0.17,
+          "bbt": null
+        },
+        {
+          "cycle_day": 19,
+          "date": "2024-12-17",
+          "time": "14:56",
+          "fertility": "low",
+          "e3g": 304.8,
+          "pdg": 13.3,
+          "lh": 0.26,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 21,
+          "date": "2024-12-19",
+          "time": "11:32",
+          "fertility": "low",
+          "e3g": 224.87,
+          "pdg": 11.37,
+          "lh": 1.56,
+          "fsh": 0.15,
+          "bbt": null
+        },
+        {
+          "cycle_day": 23,
+          "date": "2024-12-21",
+          "time": "22:39",
+          "fertility": "low",
+          "e3g": 168.07,
+          "pdg": 9.23,
+          "lh": 0.09,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 24,
+          "date": "2024-12-22",
+          "time": "19:36",
+          "fertility": "low",
+          "e3g": 163.18,
+          "pdg": 10.99,
+          "lh": 1.3,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 25,
+          "date": "2024-12-23",
+          "time": "15:14",
+          "fertility": "low",
+          "e3g": 216.35,
+          "pdg": 25.06,
+          "lh": 6.16,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 26,
+          "date": "2024-12-24",
+          "time": "14:24",
+          "fertility": "low",
+          "e3g": 363.15,
+          "pdg": 30.61,
+          "lh": 8.55,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 27,
+          "date": "2024-12-25",
+          "time": "14:46",
+          "fertility": "low",
+          "e3g": 313.72,
+          "pdg": 30.72,
+          "lh": 30.41,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 28,
+          "date": "2024-12-26",
+          "time": "18:06",
+          "fertility": "low",
+          "e3g": 372.38,
+          "pdg": 40,
+          "lh": 21.64,
+          "fsh": 0.1,
+          "bbt": null
+        },
+        {
+          "cycle_day": 29,
+          "date": "2024-12-27",
+          "time": "13:43",
+          "fertility": "low",
+          "e3g": 314.95,
+          "pdg": 34.06,
+          "lh": 40,
+          "fsh": 0.1,
+          "bbt": null
+        },
+        {
+          "cycle_day": 30,
+          "date": "2024-12-28",
+          "time": "13:35",
+          "fertility": "low",
+          "e3g": 238.11,
+          "pdg": 30.97,
+          "lh": 40,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 31,
+          "date": "2024-12-29",
+          "time": "14:16",
+          "fertility": "low",
+          "e3g": 250.73,
+          "pdg": 29.02,
+          "lh": 40,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 32,
+          "date": "2024-12-30",
+          "time": "17:47",
+          "fertility": "low",
+          "e3g": 228.26,
+          "pdg": 26.98,
+          "lh": 40,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 33,
+          "date": "2024-12-31",
+          "time": "14:38",
+          "fertility": "low",
+          "e3g": 401.58,
+          "pdg": 36.13,
+          "lh": 40,
+          "fsh": 0.05,
+          "bbt": null
+        },
+        {
+          "cycle_day": 34,
+          "date": "2025-01-01",
+          "time": "14:44",
+          "fertility": "low",
+          "e3g": 442.09,
+          "pdg": 33.25,
+          "lh": 40,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 36,
+          "date": "2025-01-03",
+          "time": "12:22",
+          "fertility": "low",
+          "e3g": 482.6,
+          "pdg": 35.8,
+          "lh": 40,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 37,
+          "date": "2025-01-04",
+          "time": "13:51",
+          "fertility": "low",
+          "e3g": 464.88,
+          "pdg": 25.68,
+          "lh": 40,
+          "fsh": 0.05,
+          "bbt": null
+        },
+        {
+          "cycle_day": 38,
+          "date": "2025-01-05",
+          "time": "13:26",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 37.26,
+          "lh": 40,
+          "fsh": 0.1,
+          "bbt": null
+        },
+        {
+          "cycle_day": 41,
+          "date": "2025-01-08",
+          "time": "14:23",
+          "fertility": "low",
+          "e3g": 362.87,
+          "pdg": 11.7,
+          "lh": 40,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 42,
+          "date": "2025-01-09",
+          "time": "19:03",
+          "fertility": "low",
+          "e3g": 522.46,
+          "pdg": 26.59,
+          "lh": 40,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 46,
+          "date": "2025-01-13",
+          "time": "19:07",
+          "fertility": "low",
+          "e3g": 472.41,
+          "pdg": 32.49,
+          "lh": 40,
+          "fsh": 0.07,
+          "bbt": null
+        }
+      ],
+      "symptom_logs": [
+        {
+          "cycle_day": 1,
+          "date": "2024-11-29",
+          "flow": "heavy"
+        },
+        {
+          "cycle_day": 2,
+          "date": "2024-11-30",
+          "flow": "heavy"
+        },
+        {
+          "cycle_day": 3,
+          "date": "2024-12-01",
+          "flow": "medium"
+        },
+        {
+          "cycle_day": 4,
+          "date": "2024-12-02",
+          "flow": "light"
+        },
+        {
+          "cycle_day": 5,
+          "date": "2024-12-03",
+          "flow": "spotting"
+        },
+        {
+          "cycle_day": 12,
+          "date": "2024-12-10",
+          "sex": "unprotected"
+        },
+        {
+          "cycle_day": 14,
+          "date": "2024-12-12",
+          "orgasm": "had_orgasm",
+          "sex": "unprotected"
+        },
+        {
+          "cycle_day": 21,
+          "date": "2024-12-19",
+          "orgasm": "had_orgasm",
+          "sex": "unprotected"
+        },
+        {
+          "cycle_day": 24,
+          "date": "2024-12-22"
+        },
+        {
+          "cycle_day": 30,
+          "date": "2024-12-28"
+        }
+      ]
+    },
+    {
+      "cycle_id": "c5",
+      "start_date": "2025-02-07",
+      "end_date": "2025-12-08",
+      "cycle_length": 305,
+      "is_pregnancy": true,
+      "pregnancy_confirmed_cd": 49,
+      "hormone_readings": [
+        {
+          "cycle_day": 1,
+          "date": "2025-02-07",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 2,
+          "date": "2025-02-08",
+          "time": "11:25",
+          "fertility": "period",
+          "e3g": 103.63,
+          "pdg": 2.21,
+          "lh": 0.07,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 3,
+          "date": "2025-02-09",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 4,
+          "date": "2025-02-10",
+          "time": null,
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 5,
+          "date": "2025-02-11",
+          "time": "12:19",
+          "fertility": "period",
+          "e3g": 24.06,
+          "pdg": 0.97,
+          "lh": 0.06,
+          "fsh": 0.28,
+          "bbt": null
+        },
+        {
+          "cycle_day": 7,
+          "date": "2025-02-13",
+          "time": "14:05",
+          "fertility": "low",
+          "e3g": 23.86,
+          "pdg": 1.17,
+          "lh": 0.07,
+          "fsh": 1.02,
+          "bbt": null
+        },
+        {
+          "cycle_day": 9,
+          "date": "2025-02-15",
+          "time": "12:26",
+          "fertility": "low",
+          "e3g": 34.36,
+          "pdg": 0.89,
+          "lh": 0.06,
+          "fsh": 1.24,
+          "bbt": null
+        },
+        {
+          "cycle_day": 12,
+          "date": "2025-02-18",
+          "time": "11:22",
+          "fertility": "low",
+          "e3g": 10.48,
+          "pdg": 1.34,
+          "lh": 0.05,
+          "fsh": 1.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 15,
+          "date": "2025-02-21",
+          "time": "11:37",
+          "fertility": "low",
+          "e3g": 50.55,
+          "pdg": 1.52,
+          "lh": 0.08,
+          "fsh": 2.84,
+          "bbt": null
+        },
+        {
+          "cycle_day": 19,
+          "date": "2025-02-25",
+          "time": "11:51",
+          "fertility": "low",
+          "e3g": 43.73,
+          "pdg": 1.29,
+          "lh": 0.08,
+          "fsh": 1.82,
+          "bbt": null
+        },
+        {
+          "cycle_day": 23,
+          "date": "2025-03-01",
+          "time": "12:49",
+          "fertility": "low",
+          "e3g": 18.83,
+          "pdg": 0.39,
+          "lh": 0.09,
+          "fsh": 2.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 24,
+          "date": "2025-03-02",
+          "time": "13:09",
+          "fertility": "low",
+          "e3g": 32.77,
+          "pdg": 1.34,
+          "lh": 0.08,
+          "fsh": 1.74,
+          "bbt": null
+        },
+        {
+          "cycle_day": 25,
+          "date": "2025-03-03",
+          "time": "13:07",
+          "fertility": "low",
+          "e3g": 40.61,
+          "pdg": 0.66,
+          "lh": 0.07,
+          "fsh": 2.7,
+          "bbt": null
+        },
+        {
+          "cycle_day": 30,
+          "date": "2025-03-08",
+          "time": "12:16",
+          "fertility": "high",
+          "e3g": 131.27,
+          "pdg": 1.25,
+          "lh": 0.24,
+          "fsh": 2.48,
+          "bbt": null
+        },
+        {
+          "cycle_day": 32,
+          "date": "2025-03-10",
+          "time": "12:17",
+          "fertility": "high",
+          "e3g": 106.37,
+          "pdg": 0.51,
+          "lh": 0.09,
+          "fsh": 0.43,
+          "bbt": null
+        },
+        {
+          "cycle_day": 41,
+          "date": "2025-03-19",
+          "time": "12:26",
+          "fertility": "low",
+          "e3g": 548.75,
+          "pdg": 38.34,
+          "lh": 0.09,
+          "fsh": 0.14,
+          "bbt": null
+        },
+        {
+          "cycle_day": 42,
+          "date": "2025-03-20",
+          "time": "12:18",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 29.69,
+          "lh": 0.07,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 43,
+          "date": "2025-03-21",
+          "time": "11:50",
+          "fertility": "ovulation",
+          "e3g": 600,
+          "pdg": 31.88,
+          "lh": 0.07,
+          "fsh": 0.14,
+          "bbt": null
+        },
+        {
+          "cycle_day": 44,
+          "date": "2025-03-22",
+          "time": "11:58",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 32.92,
+          "lh": 0.24,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 45,
+          "date": "2025-03-23",
+          "time": "12:01",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 29.65,
+          "lh": 0.06,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 46,
+          "date": "2025-03-24",
+          "time": "12:27",
+          "fertility": "low",
+          "e3g": 516.66,
+          "pdg": 40,
+          "lh": 0.08,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 46,
+          "date": "2025-03-24",
+          "time": "12:27",
+          "fertility": "low",
+          "e3g": 516.66,
+          "pdg": 40,
+          "lh": 0.08,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 47,
+          "date": "2025-03-25",
+          "time": "11:56",
+          "fertility": "low",
+          "e3g": 531.22,
+          "pdg": 33.87,
+          "lh": 0.1,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 48,
+          "date": "2025-03-26",
+          "time": "22:26",
+          "fertility": "low",
+          "e3g": 369.36,
+          "pdg": 34.32,
+          "lh": 0.09,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 49,
+          "date": "2025-03-27",
+          "time": "12:06",
+          "fertility": "low",
+          "e3g": 535.29,
+          "pdg": 40,
+          "lh": 0.1,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 50,
+          "date": "2025-03-28",
+          "time": "11:25",
+          "fertility": "low",
+          "e3g": 561.69,
+          "pdg": 38.32,
+          "lh": 0.08,
+          "fsh": 0.46,
+          "bbt": null
+        },
+        {
+          "cycle_day": 51,
+          "date": "2025-03-29",
+          "time": "11:20",
+          "fertility": "low",
+          "e3g": 580.55,
+          "pdg": 40,
+          "lh": 0.08,
+          "fsh": 0.12,
+          "bbt": null
+        },
+        {
+          "cycle_day": 52,
+          "date": "2025-03-30",
+          "time": "11:47",
+          "fertility": "low",
+          "e3g": 585.43,
+          "pdg": 38.79,
+          "lh": 0.35,
+          "fsh": 0.29,
+          "bbt": null
+        },
+        {
+          "cycle_day": 54,
+          "date": "2025-04-01",
+          "time": "11:19",
+          "fertility": "low",
+          "e3g": 540.41,
+          "pdg": 40,
+          "lh": 8.45,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 55,
+          "date": "2025-04-02",
+          "time": "11:43",
+          "fertility": "low",
+          "e3g": 497.68,
+          "pdg": 40,
+          "lh": 5.36,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 56,
+          "date": "2025-04-03",
+          "time": "00:23",
+          "fertility": "low",
+          "e3g": 495.09,
+          "pdg": 35.25,
+          "lh": 11.12,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 57,
+          "date": "2025-04-04",
+          "time": "11:36",
+          "fertility": "low",
+          "e3g": 472.94,
+          "pdg": 37.51,
+          "lh": 16.24,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 58,
+          "date": "2025-04-05",
+          "time": "11:44",
+          "fertility": "low",
+          "e3g": 576.55,
+          "pdg": 40,
+          "lh": 19.84,
+          "fsh": 0.1,
+          "bbt": null
+        },
+        {
+          "cycle_day": 59,
+          "date": "2025-04-06",
+          "time": "11:24",
+          "fertility": "low",
+          "e3g": 444.43,
+          "pdg": 40,
+          "lh": 40,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 60,
+          "date": "2025-04-07",
+          "time": "12:44",
+          "fertility": "low",
+          "e3g": 394.63,
+          "pdg": 34.87,
+          "lh": 40,
+          "fsh": 0.14,
+          "bbt": null
+        },
+        {
+          "cycle_day": 62,
+          "date": "2025-04-09",
+          "time": "12:29",
+          "fertility": "low",
+          "e3g": 537.14,
+          "pdg": 40,
+          "lh": 40,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 64,
+          "date": "2025-04-11",
+          "time": "11:39",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 40,
+          "fsh": 0.05,
+          "bbt": null
+        },
+        {
+          "cycle_day": 67,
+          "date": "2025-04-14",
+          "time": "12:49",
+          "fertility": "low",
+          "e3g": 461.97,
+          "pdg": 35.36,
+          "lh": 36.01,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 70,
+          "date": "2025-04-17",
+          "time": "17:17",
+          "fertility": "low",
+          "e3g": 550.29,
+          "pdg": 37.38,
+          "lh": 40,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 71,
+          "date": "2025-04-18",
+          "time": "13:02",
+          "fertility": "low",
+          "e3g": 584.15,
+          "pdg": 40,
+          "lh": 35.77,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 73,
+          "date": "2025-04-20",
+          "time": "12:20",
+          "fertility": "low",
+          "e3g": 531.02,
+          "pdg": 38.67,
+          "lh": 26.58,
+          "fsh": 0.1,
+          "bbt": null
+        },
+        {
+          "cycle_day": 74,
+          "date": "2025-04-21",
+          "time": "12:28",
+          "fertility": "low",
+          "e3g": 497.38,
+          "pdg": 37.78,
+          "lh": 31.58,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 76,
+          "date": "2025-04-23",
+          "time": "12:21",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 23.93,
+          "fsh": 0.05,
+          "bbt": null
+        },
+        {
+          "cycle_day": 77,
+          "date": "2025-04-24",
+          "time": "11:59",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 24.7,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 78,
+          "date": "2025-04-25",
+          "time": "12:18",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 26.75,
+          "fsh": 0.5,
+          "bbt": null
+        },
+        {
+          "cycle_day": 80,
+          "date": "2025-04-27",
+          "time": "12:29",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 16.48,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 82,
+          "date": "2025-04-29",
+          "time": "12:45",
+          "fertility": "low",
+          "e3g": 581.45,
+          "pdg": 40,
+          "lh": 21.5,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 83,
+          "date": "2025-04-30",
+          "time": "12:24",
+          "fertility": "low",
+          "e3g": 577.49,
+          "pdg": 40,
+          "lh": 24.66,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 84,
+          "date": "2025-05-01",
+          "time": "12:29",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 20.99,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 85,
+          "date": "2025-05-02",
+          "time": "11:24",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 33.06,
+          "fsh": 0.12,
+          "bbt": null
+        },
+        {
+          "cycle_day": 86,
+          "date": "2025-05-03",
+          "time": "11:30",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 17.37,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 87,
+          "date": "2025-05-04",
+          "time": "11:22",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 31.52,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 88,
+          "date": "2025-05-05",
+          "time": "11:49",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 20.02,
+          "fsh": 0.36,
+          "bbt": null
+        },
+        {
+          "cycle_day": 89,
+          "date": "2025-05-06",
+          "time": "12:47",
+          "fertility": "low",
+          "e3g": 508.62,
+          "pdg": 40,
+          "lh": 31.66,
+          "fsh": 0.39,
+          "bbt": null
+        },
+        {
+          "cycle_day": 90,
+          "date": "2025-05-07",
+          "time": "12:50",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 18.04,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 91,
+          "date": "2025-05-08",
+          "time": "12:39",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 15.22,
+          "fsh": 0.05,
+          "bbt": null
+        },
+        {
+          "cycle_day": 92,
+          "date": "2025-05-09",
+          "time": "11:25",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 6.75,
+          "fsh": 0.4,
+          "bbt": null
+        },
+        {
+          "cycle_day": 93,
+          "date": "2025-05-10",
+          "time": "11:28",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 16.32,
+          "fsh": 0.05,
+          "bbt": null
+        },
+        {
+          "cycle_day": 94,
+          "date": "2025-05-11",
+          "time": "11:34",
+          "fertility": "low",
+          "e3g": 518.02,
+          "pdg": 40,
+          "lh": 22.54,
+          "fsh": 0.05,
+          "bbt": null
+        },
+        {
+          "cycle_day": 95,
+          "date": "2025-05-12",
+          "time": "12:30",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 17.39,
+          "fsh": 0.36,
+          "bbt": null
+        },
+        {
+          "cycle_day": 96,
+          "date": "2025-05-13",
+          "time": "12:13",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 11.12,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 98,
+          "date": "2025-05-15",
+          "time": "11:30",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 18.71,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 99,
+          "date": "2025-05-16",
+          "time": "11:22",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 21.92,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 100,
+          "date": "2025-05-17",
+          "time": "11:29",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 14.37,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 101,
+          "date": "2025-05-18",
+          "time": "23:50",
+          "fertility": "low",
+          "e3g": 526.57,
+          "pdg": 40,
+          "lh": 40,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 102,
+          "date": "2025-05-19",
+          "time": "23:16",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 40,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 102,
+          "date": "2025-05-19",
+          "time": "23:16",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 40,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 102,
+          "date": "2025-05-19",
+          "time": "23:16",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 40,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 102,
+          "date": "2025-05-19",
+          "time": "23:16",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 40,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 103,
+          "date": "2025-05-20",
+          "time": "11:50",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 27.88,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 104,
+          "date": "2025-05-21",
+          "time": "14:06",
+          "fertility": "low",
+          "e3g": 514.39,
+          "pdg": 40,
+          "lh": 39.38,
+          "fsh": 0.1,
+          "bbt": null
+        },
+        {
+          "cycle_day": 105,
+          "date": "2025-05-22",
+          "time": "12:17",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 36.59,
+          "fsh": 0.3,
+          "bbt": null
+        },
+        {
+          "cycle_day": 106,
+          "date": "2025-05-23",
+          "time": "23:05",
+          "fertility": "low",
+          "e3g": 495.63,
+          "pdg": 36.46,
+          "lh": 40,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 107,
+          "date": "2025-05-24",
+          "time": "22:34",
+          "fertility": "low",
+          "e3g": 563.66,
+          "pdg": 39.71,
+          "lh": 40,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 108,
+          "date": "2025-05-25",
+          "time": "10:36",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 16.23,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 109,
+          "date": "2025-05-26",
+          "time": "10:48",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 28.8,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 110,
+          "date": "2025-05-27",
+          "time": "11:19",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 36.32,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 111,
+          "date": "2025-05-28",
+          "time": "11:31",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 26.07,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 112,
+          "date": "2025-05-29",
+          "time": "11:39",
+          "fertility": "low",
+          "e3g": 515.24,
+          "pdg": 31.17,
+          "lh": 31.45,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 113,
+          "date": "2025-05-30",
+          "time": "11:29",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 29.28,
+          "lh": 31.23,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 114,
+          "date": "2025-05-31",
+          "time": "11:10",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 28.92,
+          "lh": 23.66,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 115,
+          "date": "2025-06-01",
+          "time": "10:17",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 14.51,
+          "fsh": 0.27,
+          "bbt": null
+        },
+        {
+          "cycle_day": 116,
+          "date": "2025-06-02",
+          "time": "10:48",
+          "fertility": "low",
+          "e3g": 559.39,
+          "pdg": 36.28,
+          "lh": 19.47,
+          "fsh": 0.5,
+          "bbt": null
+        },
+        {
+          "cycle_day": 117,
+          "date": "2025-06-03",
+          "time": "11:16",
+          "fertility": "low",
+          "e3g": 547.93,
+          "pdg": 38.56,
+          "lh": 24.68,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 118,
+          "date": "2025-06-04",
+          "time": "11:45",
+          "fertility": "low",
+          "e3g": 510.11,
+          "pdg": 40,
+          "lh": 25.61,
+          "fsh": 0.42,
+          "bbt": null
+        },
+        {
+          "cycle_day": 119,
+          "date": "2025-06-05",
+          "time": "11:30",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 22.25,
+          "fsh": 0.1,
+          "bbt": null
+        },
+        {
+          "cycle_day": 120,
+          "date": "2025-06-06",
+          "time": "11:10",
+          "fertility": "low",
+          "e3g": 578.48,
+          "pdg": 40,
+          "lh": 22.36,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 121,
+          "date": "2025-06-07",
+          "time": "10:47",
+          "fertility": "low",
+          "e3g": 550.98,
+          "pdg": 26.53,
+          "lh": 31.35,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 122,
+          "date": "2025-06-08",
+          "time": "11:00",
+          "fertility": "low",
+          "e3g": 487.4,
+          "pdg": 37.89,
+          "lh": 40,
+          "fsh": 0.29,
+          "bbt": null
+        },
+        {
+          "cycle_day": 123,
+          "date": "2025-06-09",
+          "time": "11:15",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 39.92,
+          "lh": 27.6,
+          "fsh": 0.1,
+          "bbt": null
+        },
+        {
+          "cycle_day": 124,
+          "date": "2025-06-10",
+          "time": "10:59",
+          "fertility": "low",
+          "e3g": 558.94,
+          "pdg": 34.1,
+          "lh": 30.28,
+          "fsh": 0.05,
+          "bbt": null
+        },
+        {
+          "cycle_day": 126,
+          "date": "2025-06-12",
+          "time": "11:47",
+          "fertility": "low",
+          "e3g": 474.54,
+          "pdg": 34.59,
+          "lh": 37.15,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 128,
+          "date": "2025-06-14",
+          "time": "10:48",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 24.35,
+          "lh": 23.02,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 129,
+          "date": "2025-06-15",
+          "time": "10:27",
+          "fertility": "low",
+          "e3g": 579.04,
+          "pdg": 40,
+          "lh": 25.33,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 130,
+          "date": "2025-06-16",
+          "time": "11:07",
+          "fertility": "low",
+          "e3g": 568.06,
+          "pdg": 34.66,
+          "lh": 16.63,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 132,
+          "date": "2025-06-18",
+          "time": "12:08",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 36.31,
+          "lh": 26.34,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 135,
+          "date": "2025-06-21",
+          "time": "10:57",
+          "fertility": "low",
+          "e3g": 513.79,
+          "pdg": 39.16,
+          "lh": 22.87,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 136,
+          "date": "2025-06-22",
+          "time": "11:04",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 29.21,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 137,
+          "date": "2025-06-23",
+          "time": "10:47",
+          "fertility": "low",
+          "e3g": 476.22,
+          "pdg": 29.58,
+          "lh": 34.35,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 138,
+          "date": "2025-06-24",
+          "time": "10:53",
+          "fertility": "low",
+          "e3g": 483.71,
+          "pdg": 29.64,
+          "lh": 21.95,
+          "fsh": 0.1,
+          "bbt": null
+        },
+        {
+          "cycle_day": 139,
+          "date": "2025-06-25",
+          "time": "11:11",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 27.02,
+          "lh": 24.39,
+          "fsh": 0.28,
+          "bbt": null
+        },
+        {
+          "cycle_day": 140,
+          "date": "2025-06-26",
+          "time": "11:08",
+          "fertility": "low",
+          "e3g": 569.87,
+          "pdg": 34.09,
+          "lh": 31.32,
+          "fsh": 0.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 141,
+          "date": "2025-06-27",
+          "time": "10:52",
+          "fertility": "low",
+          "e3g": 467.23,
+          "pdg": 38.19,
+          "lh": 22.18,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 142,
+          "date": "2025-06-28",
+          "time": "11:11",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 31.68,
+          "lh": 30.54,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 143,
+          "date": "2025-06-29",
+          "time": "10:56",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 39.06,
+          "lh": 30.71,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 144,
+          "date": "2025-06-30",
+          "time": "11:16",
+          "fertility": "low",
+          "e3g": 568.24,
+          "pdg": 28.98,
+          "lh": 40,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 148,
+          "date": "2025-07-04",
+          "time": "10:47",
+          "fertility": "low",
+          "e3g": 522.86,
+          "pdg": 40,
+          "lh": 28.27,
+          "fsh": 0.1,
+          "bbt": null
+        },
+        {
+          "cycle_day": 150,
+          "date": "2025-07-06",
+          "time": "10:45",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 24.61,
+          "lh": 40,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 150,
+          "date": "2025-07-06",
+          "time": "10:45",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 24.61,
+          "lh": 40,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 151,
+          "date": "2025-07-07",
+          "time": "10:58",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 33.49,
+          "lh": 40,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 155,
+          "date": "2025-07-11",
+          "time": "10:53",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 25.55,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 162,
+          "date": "2025-07-18",
+          "time": "10:56",
+          "fertility": "low",
+          "e3g": 532.02,
+          "pdg": 40,
+          "lh": 23.95,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 164,
+          "date": "2025-07-20",
+          "time": "10:24",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 37.26,
+          "lh": 23.85,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 165,
+          "date": "2025-07-21",
+          "time": "10:26",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 31.94,
+          "lh": 40,
+          "fsh": 1.04,
+          "bbt": null
+        },
+        {
+          "cycle_day": 170,
+          "date": "2025-07-26",
+          "time": "10:44",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 40,
+          "lh": 30.4,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 172,
+          "date": "2025-07-28",
+          "time": "10:19",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 38.13,
+          "lh": 25.49,
+          "fsh": 0.18,
+          "bbt": null
+        },
+        {
+          "cycle_day": 174,
+          "date": "2025-07-30",
+          "time": "12:04",
+          "fertility": "low",
+          "e3g": 535.49,
+          "pdg": 40,
+          "lh": 21.86,
+          "fsh": 0.08,
+          "bbt": null
+        },
+        {
+          "cycle_day": 177,
+          "date": "2025-08-02",
+          "time": "10:58",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 28.25,
+          "lh": 38.57,
+          "fsh": 0.33,
+          "bbt": null
+        },
+        {
+          "cycle_day": 178,
+          "date": "2025-08-03",
+          "time": "10:53",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 36.51,
+          "lh": 40,
+          "fsh": 0.09,
+          "bbt": null
+        },
+        {
+          "cycle_day": 183,
+          "date": "2025-08-08",
+          "time": "10:19",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 33.7,
+          "lh": 40,
+          "fsh": 0.06,
+          "bbt": null
+        },
+        {
+          "cycle_day": 185,
+          "date": "2025-08-10",
+          "time": "10:22",
+          "fertility": "low",
+          "e3g": 455.68,
+          "pdg": 35.13,
+          "lh": 37.21,
+          "fsh": 0.07,
+          "bbt": null
+        }
+      ],
+      "symptom_logs": [
+        {
+          "cycle_day": 1,
+          "date": "2025-02-07",
+          "flow": "heavy"
+        },
+        {
+          "cycle_day": 2,
+          "date": "2025-02-08",
+          "flow": "heavy"
+        },
+        {
+          "cycle_day": 3,
+          "date": "2025-02-09",
+          "flow": "medium"
+        },
+        {
+          "cycle_day": 4,
+          "date": "2025-02-10",
+          "flow": "light"
+        },
+        {
+          "cycle_day": 5,
+          "date": "2025-02-11",
+          "flow": "spotting"
+        }
+      ]
+    }
+  ]
+}

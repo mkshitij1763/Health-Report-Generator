@@ -14,7 +14,7 @@ from reportlab.pdfgen import canvas as rl_canvas
 from reportlab.lib.colors import Color
 from reportlab.lib.utils import ImageReader
 
-from ..constants import A4_PORTRAIT, A4_LANDSCAPE, PORTRAIT
+from ..constants import A4_PORTRAIT, A4_LANDSCAPE, PORTRAIT, FONT_REGULAR
 
 ASSETS_DIR = os.path.join(os.path.dirname(__file__), "..", "assets")
 BG_PORTRAIT_PATH = os.path.join(ASSETS_DIR, "cover_background.jpg")
@@ -96,3 +96,11 @@ def render_cover(c: rl_canvas.Canvas, orientation: str,
 
     # 3. Corner crop marks
     _draw_corner_marks(c, page_w, page_h)
+
+    # 4. Report generation date — centred near bottom of page, soft gray
+    from datetime import date as _date
+    gen_label = f"Report generated  {_date.today().strftime('%B %-d, %Y')}"
+    c.setFont(FONT_REGULAR, 9)
+    c.setFillColor(Color(0, 0, 0))
+    lw = c.stringWidth(gen_label, FONT_REGULAR, 9)
+    c.drawString(page_w / 2 - lw / 2, 50, gen_label)

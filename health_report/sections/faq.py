@@ -39,12 +39,12 @@ _Q1_BULLETS = [
      " steadily through the follicular phase. Rising E3G marks High Fertility —"
      " the start of your fertile window."),
     (_C_LH,  "LH triggers ovulation.",
-     " Peak estrogen causes a sharp LH surge, which releases the egg from the"
+     " Rising estrogen causes a sharp LH surge, which releases the egg from the"
      " follicle within 24–36 hours. This is Peak Fertility."),
-    (_C_PDG, "PdG confirms ovulation.",
+    (_C_PDG, "PdG (urine metabolite of progesterone) confirms ovulation.",
      " After the egg is released, the empty follicle produces progesterone. PdG"
      " rises in your urine and stays elevated through the luteal phase — biological"
-     " proof that ovulation happened. BBT also rises ~0.5°F as a secondary"
+     " proof that ovulation happened. BBT also rises ~0.5°F - 1°F as a secondary"
      " confirmation."),
     (None, "Cycle resets.",
      " If pregnancy doesn’t occur, hormones drop and your next cycle begins."),
@@ -63,30 +63,33 @@ _Q2_TABLE = {
         "These ranges are guidelines and not always necessary for successful"
         " conception. Individual baselines vary; please consult your doctor for"
         " a clinical diagnosis.",
-        "Blood values of FSH are typically 7–12 times higher than Inito’s"
+        "Blood values of FSH are expected to be 7–12 times higher than Inito’s"
         " urine-based measurements.",
     ],
 }
 
 _Q3_TITLE = "How does Inito identify “Peak Fertility”?"
 _Q3_BODY = (
-    "Inito identifies Peak Fertility (Purple band) at the onset of the LH surge,"
-    " not at the LH peak. Ovulation occurs approximately 24–36 hours from surge"
-    " onset and 10–12 hours from the LH peak — detecting at onset preserves"
-    " the full fertile window for timed intercourse. As a result, the Peak Fertility"
-    " band may precede the visual LH peak on the chart."
+    "Inito identifies Peak Fertility (Purple band) at the onset of the LH surge."
+    " Ovulation occurs approximately 24-36 hours after your LH rise or 8-20 hours"
+    " from your LH peak. Detecting the slightest rise in LH helps identify the"
+    " fertile window early on and enables timed intercourse during the right six"
+    " days. You may see your LH rise further after your Peak Fertility day in some"
+    " cases, that is a plateau-type or a gradual LH surge. However, your Peak"
+    " Fertility will still be marked on the day your LH started rising."
 )
 
 _Q4_TITLE = "How does Inito “Confirm” Ovulation?"
 _Q4_BODY = (
-    "Inito Confirms Ovulation (Blue band) when PdG (pregnanediol glucuronide, the"
-    " principal urinary metabolite of progesterone) shows a sustained, consistent"
-    " rise across at least 3 consecutive data points. Because urinary metabolite"
+    "Inito Confirms Ovulation (Blue band) when PdG"
+    "(urine metabolite of progesterone) shows a sustained, consistent"
+    " rise across at least 3 data points. Because urinary metabolite"
     " concentrations fluctuate day-to-day, a single elevated reading is not"
     " sufficient evidence of ovulation; a consistent rising pattern — typically"
-    " 3–4 days post-Peak — reflects luteal-phase progesterone production and"
-    " confirms that an egg was released. This is why Confirmation may appear several"
-    " days after Peak Fertility, even when ovulation has already occurred."
+    " 3–4 days post-Peak — reflects luteal-phase progesterone production" 
+    "(measured as PdG in urine by Inito) and confirms that an egg was released."
+    " That is why confirmation may appear several days after Peak Fertility, even" 
+    " when ovulation has already occurred."
 )
 
 _Q5_TITLE = "What does Basal Body Temperature (BBT) tell me?"
@@ -185,47 +188,76 @@ def _draw_q1_content(c: rl_canvas.Canvas, x: float, y: float,
     """Draw Q1 bullet blocks. Returns height consumed (text only, not image)."""
     consumed = 0.0
     bullet_x = x
-    text_x = x + _DOT_SIZE + 5
+    text_x   = x + _DOT_SIZE + 5
+    text_max = max_w - (_DOT_SIZE + 5)
 
     for color, bold_part, regular_part in _Q1_BULLETS:
-        # Colored square bullet (or none for "Cycle resets")
+        # Colored square bullet
         if color is not None:
-            sq_y = y - _DOT_SIZE + 2
+            sq_y = y  # bottom of 7pt square at baseline → top at y+7, centred at cap-height
             c.setFillColor(color)
             c.rect(bullet_x, sq_y, _DOT_SIZE, _DOT_SIZE, fill=1, stroke=0)
 
-        # Bold leading term
+        # Measure and draw bold part using its actual (bold) width
         c.setFont(FONT_BOLD, _BODY_SIZE)
         c.setFillColor(_DARK)
         bw = c.stringWidth(bold_part, FONT_BOLD, _BODY_SIZE)
+        c.drawString(text_x, y, bold_part)
 
-        # Wrap combined bold + regular on first line, then regular-only continuation
-        full_text = bold_part + regular_part
-        text_max = max_w - (_DOT_SIZE + 5)
-        lines = _wrap(c, full_text, FONT_REGULAR, _BODY_SIZE, text_max)
+        # Fit as much of regular_part as possible on the remainder of line 1
+        remaining_first = text_max - bw
+        reg_words = regular_part.split()
+        c.setFont(FONT_REGULAR, _BODY_SIZE)
 
-        # First line: bold part + rest in regular
-        if lines:
-            first_line = lines[0]
-            c.setFont(FONT_BOLD, _BODY_SIZE)
-            c.setFillColor(_DARK)
-            c.drawString(text_x, y, bold_part.rstrip())
-            # Continue same line with regular text
-            after_bold = first_line[len(bold_part.rstrip()):]
-            if after_bold:
-                c.setFont(FONT_REGULAR, _BODY_SIZE)
-                c.drawString(text_x + bw, y, after_bold)
-            y -= _LINE_H
-            consumed += _LINE_H
+        first_line_words: list[str] = []
+        rest_words: list[str] = []
+        on_first = True
+        cur = ""
+        for w in reg_words:
+            test = (cur + " " + w).strip() if cur else w
+            limit = remaining_first if on_first else text_max
+            if c.stringWidth(test, FONT_REGULAR, _BODY_SIZE) <= limit:
+                cur = test
+            else:
+                if on_first:
+                    first_line_words = cur.split() if cur else []
+                    on_first = False
+                    cur = w
+                else:
+                    rest_words.append(cur)
+                    cur = w
+        if cur:
+            if on_first:
+                first_line_words = cur.split()
+            else:
+                rest_words.append(cur)
 
-            # Remaining lines — pure regular
-            c.setFont(FONT_REGULAR, _BODY_SIZE)
-            for line in lines[1:]:
+        # Draw first-line regular continuation (with leading space after bold)
+        if first_line_words:
+            c.drawString(text_x + bw, y, " " + " ".join(first_line_words))
+        y -= _LINE_H
+        consumed += _LINE_H
+
+        # Wrap and draw continuation lines at full text_max, all at text_x
+        if rest_words:
+            cont_lines: list[str] = []
+            cur = ""
+            for w in rest_words:
+                test = (cur + " " + w).strip() if cur else w
+                if c.stringWidth(test, FONT_REGULAR, _BODY_SIZE) <= text_max:
+                    cur = test
+                else:
+                    if cur:
+                        cont_lines.append(cur)
+                    cur = w
+            if cur:
+                cont_lines.append(cur)
+            for line in cont_lines:
                 c.drawString(text_x, y, line)
                 y -= _LINE_H
                 consumed += _LINE_H
 
-        y -= 4  # small gap between bullets
+        y -= 4  # gap between bullets
         consumed += 4
 
     return consumed
@@ -234,44 +266,21 @@ def _draw_q1_content(c: rl_canvas.Canvas, x: float, y: float,
 def _draw_q2_table(c: rl_canvas.Canvas, card_x: float, y: float,
                    content_w: float, col_x_offsets: list) -> float:
     """Draw FAQ hormone reference table."""
+    fs       = 10
+    line_h   = 13.0   # leading between wrapped header lines
+    header_h = 44.0   # tall enough for two-line wrapped headers
+    row_h    = 34.0
+    pad      = 10.0   # left padding inside each column
+    rows     = _Q2_TABLE["rows"]
+    total_h  = header_h + row_h * len(rows)
 
-    # ── Table geometry ─────────────────────────────────────
-    header_h = 32.0
-    row_h = 34.0
-    rows = _Q2_TABLE["rows"]
-
-    total_h = header_h + row_h * len(rows)
-
-    tbl_left = card_x + 15.5
-    tbl_w = content_w - 31.0
-    tbl_top = y
+    tbl_left   = card_x + 15.5
+    tbl_w      = content_w - 31.0
+    tbl_top    = y
     tbl_bottom = y - total_h
 
-    # ── Background ─────────────────────────────────────────
-    # c.setFillColor(_TABLE_BG)
-    # c.rect(tbl_left, tbl_bottom, tbl_w, total_h, fill=1, stroke=0)
-
-    # ── Grid lines ─────────────────────────────────────────
-    grid = Color(0.86, 0.86, 0.86)
-
-    c.setStrokeColor(grid)
-    c.setLineWidth(0.6)
-
-    # Horizontal lines
-    current_y = tbl_top
-
-    c.line(tbl_left, current_y, tbl_left + tbl_w, current_y)
-
-    current_y -= header_h
-
-    c.line(tbl_left, current_y, tbl_left + tbl_w, current_y)
-
-    for _ in rows:
-        current_y -= row_h
-        c.line(tbl_left, current_y, tbl_left + tbl_w, current_y)
-
-    # Vertical lines at left border, between each column, and right border
-    v_positions = [
+    # ── Vertical divider x positions ──────────────────────
+    v_pos = [
         tbl_left,
         col_x_offsets[1] - 15,
         col_x_offsets[2] - 15,
@@ -279,58 +288,67 @@ def _draw_q2_table(c: rl_canvas.Canvas, card_x: float, y: float,
         tbl_left + tbl_w,
     ]
 
-    for vx in v_positions:
+    # ── Consistent content-start x for each column ────────
+    # Col 0: pad after the dot (dot radius 3 + gap 4 = 7 → text at col_left + pad + 10)
+    dot_cx     = v_pos[0] + pad + 3          # dot centre x
+    col_text_x = [
+        v_pos[0] + pad + 10,                 # col 0: after dot
+        v_pos[1] + pad,
+        v_pos[2] + pad,
+        v_pos[3] + pad,
+    ]
+
+    # ── Grid lines ─────────────────────────────────────────
+    grid = Color(0.86, 0.86, 0.86)
+    c.setStrokeColor(grid)
+    c.setLineWidth(0.6)
+
+    cur_y = tbl_top
+    c.line(tbl_left, cur_y, tbl_left + tbl_w, cur_y)
+    cur_y -= header_h
+    c.line(tbl_left, cur_y, tbl_left + tbl_w, cur_y)
+    for _ in rows:
+        cur_y -= row_h
+        c.line(tbl_left, cur_y, tbl_left + tbl_w, cur_y)
+    for vx in v_pos:
         c.line(vx, tbl_bottom, vx, tbl_top)
 
-    # ── Header ─────────────────────────────────────────────
-    c.setFont(FONT_REGULAR, 10)
+    # ── Headers — wrapped, vertically centred in header band ──
+    c.setFont(FONT_REGULAR, fs)
     c.setFillColor(_DARK)
 
-    header_y = tbl_top - 21
-
     for i, hdr in enumerate(_Q2_TABLE["headers"]):
-        x = col_x_offsets[i]
+        tx   = col_text_x[i]
+        col_w = v_pos[i + 1] - tx - 4
+        lines = _wrap(c, hdr, FONT_REGULAR, fs, col_w)
+        n     = len(lines)
+        # Block height: ascender(7) + (n-1)*line_h + descender(2)
+        block_h = 7 + (n - 1) * line_h + 2
+        # First baseline so block is centred in header_h
+        first_y = tbl_top - (header_h - block_h) / 2 - 7
+        for li, line in enumerate(lines):
+            c.drawString(tx, first_y - li * line_h, line)
 
-        if i == 0:
-            x += 26
-
-        c.drawString(x, header_y, hdr)
-
-    # ── Rows ───────────────────────────────────────────────
-    row_y = tbl_top - header_h - 21
-
+    # ── Data rows — vertically centred in each row band ───
+    row_top = tbl_top - header_h
     for dot_color, hormone, *vals in rows:
+        # Baseline centred in the row band (cap height ~7pt, descender ~2pt)
+        baseline = row_top - (row_h - 7 - 2) / 2 - 7
 
-        # Colored dot
+        # Dot (vertically centred with text)
         c.setFillColor(dot_color)
+        c.circle(dot_cx, baseline + 3, 3, fill=1, stroke=0)
 
-        c.circle(
-            col_x_offsets[0] + 8,
-            row_y + 3,
-            3,
-            fill=1,
-            stroke=0
-        )
-
-        # Hormone label
-        c.setFont(FONT_REGULAR, 10)
+        # Hormone name
+        c.setFont(FONT_REGULAR, fs)
         c.setFillColor(_DARK)
+        c.drawString(col_text_x[0], baseline, hormone)
 
-        c.drawString(
-            col_x_offsets[0] + 18,
-            row_y,
-            hormone
-        )
-
-        # Values
+        # Values in columns 1-3
         for i, val in enumerate(vals):
-            c.drawString(
-                col_x_offsets[i + 1],
-                row_y,
-                val
-            )
+            c.drawString(col_text_x[i + 1], baseline, val)
 
-        row_y -= row_h
+        row_top -= row_h
 
     return total_h
 

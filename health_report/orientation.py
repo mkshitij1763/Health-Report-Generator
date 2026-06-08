@@ -2,9 +2,9 @@
 Computes global PDF orientation from all selected cycles.
 
 Rules (from PRD HR-LAY-1 through HR-LAY-5):
-  - overall_max_effective_length < 33  → PORTRAIT, x-axis = 33 CDs
-  - overall_max_effective_length 33-48 → LANDSCAPE, x-axis = 48 CDs
-  - any cycle effective_length >= 48   → LANDSCAPE + chunking at 48 CDs
+  - overall_max_effective_length < 32  → PORTRAIT, x-axis = 32 CDs
+  - overall_max_effective_length 32-46 → LANDSCAPE, x-axis = 46 CDs
+  - any cycle effective_length >= 46   → LANDSCAPE + chunking at 46 CDs
 
 Gap definitions per section:
   Section 1: gap = consecutive CDs with NO fertility rating
@@ -80,9 +80,9 @@ def effective_length_s4(cycle: Cycle) -> int:
 @dataclass
 class OrientationResult:
     mode: str              # PORTRAIT or LANDSCAPE
-    axis_cds: int          # 33 or 48
+    axis_cds: int          # 32 or 46
     overall_max: int       # the computed max effective length
-    needs_chunking: bool   # any cycle has effective >= 48 CDs
+    needs_chunking: bool   # any cycle has effective >= 46 CDs
 
 
 def compute_orientation(cycles: list[Cycle], include_s4: bool = True) -> OrientationResult:
@@ -121,14 +121,18 @@ def get_hormone_gaps(cycle: Cycle) -> list[tuple[int, int]]:
     """
     Return list of (start_cd, length) for hormone-test gaps >= GAP_THRESHOLD.
     start_cd is the first CD of the gap.
+    Period days always break a gap even when no hormone test was taken.
     """
     reading_map = {r.cycle_day: r for r in cycle.hormone_readings}
+    period_cds = ({s.cycle_day for s in cycle.symptom_logs
+                   if s.flow and s.flow not in (None, "none")} |
+                  {r.cycle_day for r in cycle.hormone_readings if r.fertility == "period"})
     result = []
     run_start = None
     run_len = 0
     for cd in range(1, cycle.cycle_length + 1):
         r = reading_map.get(cd)
-        has_data = bool(r and r.has_hormone_data())
+        has_data = bool(r and r.has_hormone_data()) or cd in period_cds
         if has_data:
             if run_len >= GAP_THRESHOLD:
                 result.append((run_start, run_len))
@@ -144,14 +148,19 @@ def get_hormone_gaps(cycle: Cycle) -> list[tuple[int, int]]:
 
 
 def get_fertility_gaps(cycle: Cycle) -> list[tuple[int, int]]:
-    """Return list of (start_cd, length) for fertility-rating gaps >= GAP_THRESHOLD."""
+    """Return list of (start_cd, length) for fertility-rating gaps >= GAP_THRESHOLD.
+    Period days always break a gap even when no fertility rating was logged.
+    """
     reading_map = {r.cycle_day: r for r in cycle.hormone_readings}
+    period_cds = ({s.cycle_day for s in cycle.symptom_logs
+                   if s.flow and s.flow not in (None, "none")} |
+                  {r.cycle_day for r in cycle.hormone_readings if r.fertility == "period"})
     result = []
     run_start = None
     run_len = 0
     for cd in range(1, cycle.cycle_length + 1):
         r = reading_map.get(cd)
-        has_rating = bool(r and r.has_fertility_rating())
+        has_rating = bool(r and r.has_fertility_rating()) or cd in period_cds
         if has_rating:
             if run_len >= GAP_THRESHOLD:
                 result.append((run_start, run_len))
@@ -225,7 +234,8 @@ def get_dynamic_chunks_s4(
     for cd in range(1, cycle.cycle_length + 1):
         r = reading_map.get(cd)
         s = symptom_map.get(cd)
-        has_data = bool(r and r.has_hormone_data()) or (s is not None)
+        # Include CDs with fertility ratings as active (not just numeric hormone data)
+        has_data = bool(r and (r.has_hormone_data() or r.has_fertility_rating())) or (s is not None)
         if has_data:
             if run_start is not None and run_len >= GAP_THRESHOLD:
                 gap_ranges.append((run_start, cd - 1))
@@ -283,7 +293,7 @@ def get_dynamic_chunks(
 ) -> list[tuple[int, int]]:
     """
     Split a cycle into chart-row chunks using a width budget of
-    LANDSCAPE_MAX_CDS * cdw points (768pt by default).
+    LANDSCAPE_MAX_CDS * cdw points (736pt by default).
 
     - With 0 qualifying gaps: exactly LANDSCAPE_MAX_CDS CDs fit per row.
     - With qualifying gaps (>= GAP_THRESHOLD CDs without hormone data):
@@ -301,7 +311,11 @@ def get_dynamic_chunks(
     run_len = 0
     for cd in range(1, cycle.cycle_length + 1):
         r = rmap.get(cd)
-        has_data = bool(r and r.has_hormone_data())
+        # A CD counts as "active" if it has numeric hormone values OR a
+        # fertility rating tag — fertility-only CDs (e.g. CD1-5 with a "low"
+        # tag but no e3g/pdg numeric reading) should appear as individual
+        # bars in the chart rather than being swallowed into a gap pill.
+        has_data = bool(r and (r.has_hormone_data() or r.has_fertility_rating()))
         if has_data:
             if run_start is not None and run_len >= GAP_THRESHOLD:
                 gap_ranges.append((run_start, cd - 1))

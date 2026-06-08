@@ -59,11 +59,8 @@ class PageTracker:
 
         c.setPageSize((page_w, page_h))
 
-        # Page background: off-white for portrait, white for landscape
-        if orientation == PORTRAIT:
-            c.setFillColor(_Color(0.98, 0.98, 0.98))
-        else:
-            c.setFillColor(_Color(1, 1, 1))
+        # Page background: white for all orientations
+        c.setFillColor(_Color(1, 1, 1))
         c.rect(0, 0, page_w, page_h, fill=1, stroke=0)
 
         # Record section start page and place bookmark — only on first page of each section
@@ -99,10 +96,14 @@ def _has_symptom_content(report: ReportInput) -> bool:
 
 
 def _render_all(c: rl_canvas.Canvas, report: ReportInput,
-                include_s4: bool, total_pages: int) -> PageTracker:
+                include_s4: bool, total_pages: int,
+                treat_low_as_gap: bool = False) -> PageTracker:
     """Render all sections onto canvas c. Returns tracker with section page info."""
     orientation = compute_orientation(report.cycles, include_s4=include_s4)
     tracker = PageTracker(c, total_pages=total_pages, orientation_mode=orientation.mode)
+
+    years = {cy.start_date[:4] for cy in report.cycles}
+    multi_year = len(years) > 1
 
     user = report.user
     user_name = user.name or ""
@@ -120,17 +121,18 @@ def _render_all(c: rl_canvas.Canvas, report: ReportInput,
                tracker.current_page, total_pages)
 
     # --- Section 1: Cycle Overview ---
-    render_cycle_overview(c, report.cycles, orientation, tracker)
+    render_cycle_overview(c, report.cycles, orientation, tracker,
+                          multi_year=multi_year, treat_low_as_gap=treat_low_as_gap)
 
     # --- Section 2: Cycle Comparison ---
-    render_cycle_comparison(c, report.cycles, orientation, tracker)
+    render_cycle_comparison(c, report.cycles, orientation, tracker, multi_year=multi_year)
 
     # --- Section 3: Daily Hormone Values ---
-    render_hormone_values(c, report.cycles, orientation, tracker)
+    render_hormone_values(c, report.cycles, orientation, tracker, multi_year=multi_year)
 
     # --- Section 4: Daily Symptom Logs (conditional) ---
     if include_s4:
-        render_symptom_logs(c, report.cycles, orientation, tracker)
+        render_symptom_logs(c, report.cycles, orientation, tracker, multi_year=multi_year)
 
     # --- Section 5: FAQ ---
     render_faq(c, orientation, tracker)
@@ -142,17 +144,15 @@ def _render_all(c: rl_canvas.Canvas, report: ReportInput,
     return tracker
 
 
-def build_pdf(report: ReportInput) -> bytes:
-    """
-    Two-pass PDF generation.
-    Returns the final PDF as bytes.
-    """
+def build_pdf(report: ReportInput, treat_low_as_gap: bool = False) -> bytes:
+    """Two-pass PDF generation. Returns the final PDF as bytes."""
     include_s4 = _has_symptom_content(report)
 
     # --- Pass 1: Measure page counts ---
     buf1 = io.BytesIO()
     c1 = rl_canvas.Canvas(buf1)
-    tracker1 = _render_all(c1, report, include_s4, total_pages=999)
+    tracker1 = _render_all(c1, report, include_s4, total_pages=999,
+                           treat_low_as_gap=treat_low_as_gap)
     c1.save()
     total_pages = tracker1.current_page
 
@@ -178,6 +178,9 @@ def build_pdf(report: ReportInput) -> bytes:
 
     tracker2 = PageTracker(c2, total_pages=total_pages, orientation_mode=orientation.mode)
 
+    years = {cy.start_date[:4] for cy in report.cycles}
+    multi_year = len(years) > 1
+
     user = report.user
     user_name = user.name or ""
     generated_date = user.generated_date or ""
@@ -192,11 +195,12 @@ def build_pdf(report: ReportInput) -> bytes:
                tracker2.current_page, total_pages)
 
     # All sections
-    render_cycle_overview(c2, report.cycles, orientation, tracker2)
-    render_cycle_comparison(c2, report.cycles, orientation, tracker2)
-    render_hormone_values(c2, report.cycles, orientation, tracker2)
+    render_cycle_overview(c2, report.cycles, orientation, tracker2,
+                          multi_year=multi_year, treat_low_as_gap=treat_low_as_gap)
+    render_cycle_comparison(c2, report.cycles, orientation, tracker2, multi_year=multi_year)
+    render_hormone_values(c2, report.cycles, orientation, tracker2, multi_year=multi_year)
     if include_s4:
-        render_symptom_logs(c2, report.cycles, orientation, tracker2)
+        render_symptom_logs(c2, report.cycles, orientation, tracker2, multi_year=multi_year)
     render_faq(c2, orientation, tracker2)
     render_articles(c2, orientation, tracker2)
 

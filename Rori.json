@@ -1,0 +1,1211 @@
+{
+  "user": {
+    "user_id": 313043,
+    "generated_date": "2026-06-03"
+  },
+  "cycles": [
+    {
+      "cycle_id": "c5",
+      "start_date": "2026-05-14",
+      "end_date": "2026-06-11",
+      "cycle_length": 29,
+      "is_pregnancy": false,
+      "pregnancy_confirmed_cd": null,
+      "hormone_readings": [
+        {
+          "cycle_day": 1,
+          "date": "2026-05-14",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 2,
+          "date": "2026-05-15",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 3,
+          "date": "2026-05-16",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 4,
+          "date": "2026-05-17",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 5,
+          "date": "2026-05-18",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 6,
+          "date": "2026-05-19",
+          "time": "09:22",
+          "fertility": "low",
+          "e3g": 103.53,
+          "pdg": 7.9,
+          "lh": 4.86,
+          "fsh": 4.57,
+          "bbt": null
+        },
+        {
+          "cycle_day": 7,
+          "date": "2026-05-20",
+          "time": "09:45",
+          "fertility": "low",
+          "e3g": 120.39,
+          "pdg": 6.35,
+          "lh": 2.3,
+          "fsh": 2.76,
+          "bbt": null
+        },
+        {
+          "cycle_day": 8,
+          "date": "2026-05-21",
+          "time": "09:21",
+          "fertility": "low",
+          "e3g": 109.39,
+          "pdg": 3.21,
+          "lh": 2.19,
+          "fsh": 1.99,
+          "bbt": null
+        }
+      ],
+      "symptom_logs": []
+    },
+    {
+      "cycle_id": "c4",
+      "start_date": "2026-04-17",
+      "end_date": "2026-05-13",
+      "cycle_length": 27,
+      "is_pregnancy": false,
+      "pregnancy_confirmed_cd": 15,
+      "hormone_readings": [
+        {
+          "cycle_day": 1,
+          "date": "2026-04-17",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 2,
+          "date": "2026-04-18",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 3,
+          "date": "2026-04-19",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 4,
+          "date": "2026-04-20",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 5,
+          "date": "2026-04-21",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 6,
+          "date": "2026-04-22",
+          "time": "10:13",
+          "fertility": "low",
+          "e3g": 129.57,
+          "pdg": 3.36,
+          "lh": 0.11,
+          "fsh": 0.99,
+          "bbt": null
+        },
+        {
+          "cycle_day": 7,
+          "date": "2026-04-23",
+          "time": "09:16",
+          "fertility": "low",
+          "e3g": 132.94,
+          "pdg": 2.77,
+          "lh": 0.13,
+          "fsh": 1.03,
+          "bbt": null
+        },
+        {
+          "cycle_day": 8,
+          "date": "2026-04-24",
+          "time": "11:16",
+          "fertility": "low",
+          "e3g": 321.64,
+          "pdg": 4.63,
+          "lh": 0.49,
+          "fsh": 1.2,
+          "bbt": null
+        },
+        {
+          "cycle_day": 9,
+          "date": "2026-04-25",
+          "time": "12:34",
+          "fertility": "low",
+          "e3g": 173.65,
+          "pdg": 3.04,
+          "lh": 0.08,
+          "fsh": 1.33,
+          "bbt": null
+        },
+        {
+          "cycle_day": 10,
+          "date": "2026-04-26",
+          "time": "12:11",
+          "fertility": "high",
+          "e3g": 444.58,
+          "pdg": 6.26,
+          "lh": 0.4,
+          "fsh": 1.13,
+          "bbt": null
+        },
+        {
+          "cycle_day": 11,
+          "date": "2026-04-27",
+          "time": "11:41",
+          "fertility": "high",
+          "e3g": 411.58,
+          "pdg": 4.5,
+          "lh": 0.21,
+          "fsh": 0.51,
+          "bbt": null
+        },
+        {
+          "cycle_day": 12,
+          "date": "2026-04-28",
+          "time": "09:16",
+          "fertility": "peak",
+          "e3g": 450.06,
+          "pdg": 8.13,
+          "lh": 3.9,
+          "fsh": 2.07,
+          "bbt": null
+        },
+        {
+          "cycle_day": 13,
+          "date": "2026-04-29",
+          "time": "11:22",
+          "fertility": "high",
+          "e3g": 266.17,
+          "pdg": 7.54,
+          "lh": 4.33,
+          "fsh": 2.53,
+          "bbt": null
+        },
+        {
+          "cycle_day": 14,
+          "date": "2026-04-30",
+          "time": "09:19",
+          "fertility": "low",
+          "e3g": 512.16,
+          "pdg": 23.93,
+          "lh": 0.2,
+          "fsh": 1.88,
+          "bbt": null
+        },
+        {
+          "cycle_day": 15,
+          "date": "2026-05-01",
+          "time": "09:32",
+          "fertility": "ovulation",
+          "e3g": 144.59,
+          "pdg": 40,
+          "lh": 0.11,
+          "fsh": 2.6,
+          "bbt": null
+        },
+        {
+          "cycle_day": 20,
+          "date": "2026-05-06",
+          "time": "17:36",
+          "fertility": "low",
+          "e3g": 116.63,
+          "pdg": 40,
+          "lh": 0.6,
+          "fsh": 0.41,
+          "bbt": null
+        },
+        {
+          "cycle_day": 22,
+          "date": "2026-05-08",
+          "time": "17:54",
+          "fertility": "low",
+          "e3g": 121.5,
+          "pdg": 40,
+          "lh": 2.66,
+          "fsh": 0.74,
+          "bbt": null
+        },
+        {
+          "cycle_day": 25,
+          "date": "2026-05-11",
+          "time": "14:08",
+          "fertility": "low",
+          "e3g": 149.94,
+          "pdg": 40,
+          "lh": 1.24,
+          "fsh": 1.08,
+          "bbt": null
+        }
+      ],
+      "symptom_logs": [
+        {
+          "cycle_day": 12,
+          "date": "2026-04-28",
+          "sex": "unprotected"
+        },
+        {
+          "cycle_day": 13,
+          "date": "2026-04-29",
+          "sex": "unprotected"
+        }
+      ]
+    },
+    {
+      "cycle_id": "c3",
+      "start_date": "2026-03-17",
+      "end_date": "2026-04-16",
+      "cycle_length": 31,
+      "is_pregnancy": false,
+      "pregnancy_confirmed_cd": 17,
+      "hormone_readings": [
+        {
+          "cycle_day": 1,
+          "date": "2026-03-17",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 2,
+          "date": "2026-03-18",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 3,
+          "date": "2026-03-19",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 4,
+          "date": "2026-03-20",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 6,
+          "date": "2026-03-22",
+          "time": "11:46",
+          "fertility": "low",
+          "e3g": 144.8,
+          "pdg": 1.69,
+          "lh": 0.31,
+          "fsh": 1.23,
+          "bbt": null
+        },
+        {
+          "cycle_day": 7,
+          "date": "2026-03-23",
+          "time": "11:27",
+          "fertility": "low",
+          "e3g": 174.27,
+          "pdg": 1.91,
+          "lh": 0.09,
+          "fsh": 0.92,
+          "bbt": null
+        },
+        {
+          "cycle_day": 8,
+          "date": "2026-03-24",
+          "time": "09:19",
+          "fertility": "low",
+          "e3g": 115.58,
+          "pdg": 0.77,
+          "lh": 0.13,
+          "fsh": 2.14,
+          "bbt": null
+        },
+        {
+          "cycle_day": 9,
+          "date": "2026-03-25",
+          "time": "11:01",
+          "fertility": "high",
+          "e3g": 243.74,
+          "pdg": 1.73,
+          "lh": 0.07,
+          "fsh": 1.46,
+          "bbt": null
+        },
+        {
+          "cycle_day": 10,
+          "date": "2026-03-26",
+          "time": "09:17",
+          "fertility": "high",
+          "e3g": 125.35,
+          "pdg": 0.69,
+          "lh": 0.08,
+          "fsh": 2.89,
+          "bbt": null
+        },
+        {
+          "cycle_day": 11,
+          "date": "2026-03-27",
+          "time": "10:54",
+          "fertility": "peak",
+          "e3g": 427.39,
+          "pdg": 0.64,
+          "lh": 1.66,
+          "fsh": 2.01,
+          "bbt": null
+        },
+        {
+          "cycle_day": 12,
+          "date": "2026-03-28",
+          "time": "10:02",
+          "fertility": "high",
+          "e3g": 600,
+          "pdg": 2.03,
+          "lh": 0.08,
+          "fsh": 1.57,
+          "bbt": null
+        },
+        {
+          "cycle_day": 13,
+          "date": "2026-03-29",
+          "time": "10:23",
+          "fertility": "peak",
+          "e3g": 600,
+          "pdg": 1.86,
+          "lh": 7.95,
+          "fsh": 2.8,
+          "bbt": null
+        },
+        {
+          "cycle_day": 14,
+          "date": "2026-03-30",
+          "time": "12:04",
+          "fertility": "high",
+          "e3g": 600,
+          "pdg": 2.84,
+          "lh": 5.06,
+          "fsh": 1.84,
+          "bbt": null
+        },
+        {
+          "cycle_day": 15,
+          "date": "2026-03-31",
+          "time": "09:22",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 2.82,
+          "lh": 1.68,
+          "fsh": 2.7,
+          "bbt": null
+        },
+        {
+          "cycle_day": 16,
+          "date": "2026-04-01",
+          "time": "10:05",
+          "fertility": "low",
+          "e3g": 237.56,
+          "pdg": 2.09,
+          "lh": 1.19,
+          "fsh": 3.61,
+          "bbt": null
+        },
+        {
+          "cycle_day": 17,
+          "date": "2026-04-02",
+          "time": "08:44",
+          "fertility": "ovulation",
+          "e3g": 163.88,
+          "pdg": 17.49,
+          "lh": 2.03,
+          "fsh": 2.14,
+          "bbt": null
+        }
+      ],
+      "symptom_logs": [
+        {
+          "cycle_day": 6,
+          "date": "2026-03-22",
+          "flow": "none"
+        },
+        {
+          "cycle_day": 7,
+          "date": "2026-03-23",
+          "vaginal_discharge": "spotting"
+        },
+        {
+          "cycle_day": 8,
+          "date": "2026-03-24",
+          "vaginal_discharge": "spotting"
+        },
+        {
+          "cycle_day": 9,
+          "date": "2026-03-25",
+          "vaginal_discharge": "spotting"
+        },
+        {
+          "cycle_day": 12,
+          "date": "2026-03-28",
+          "sex": "unprotected"
+        },
+        {
+          "cycle_day": 13,
+          "date": "2026-03-29",
+          "sex": "unprotected"
+        },
+        {
+          "cycle_day": 14,
+          "date": "2026-03-30",
+          "sex": "unprotected"
+        },
+        {
+          "cycle_day": 15,
+          "date": "2026-03-31",
+          "sex": "unprotected"
+        }
+      ]
+    },
+    {
+      "cycle_id": "c2",
+      "start_date": "2026-02-17",
+      "end_date": "2026-03-16",
+      "cycle_length": 28,
+      "is_pregnancy": false,
+      "pregnancy_confirmed_cd": 20,
+      "hormone_readings": [
+        {
+          "cycle_day": 1,
+          "date": "2026-02-17",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": 97.79
+        },
+        {
+          "cycle_day": 2,
+          "date": "2026-02-18",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": 97.93
+        },
+        {
+          "cycle_day": 3,
+          "date": "2026-02-19",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": 97.28
+        },
+        {
+          "cycle_day": 4,
+          "date": "2026-02-20",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": 97.59
+        },
+        {
+          "cycle_day": 5,
+          "date": "2026-02-21",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": 97.77
+        },
+        {
+          "cycle_day": 6,
+          "date": "2026-02-22",
+          "time": "11:24",
+          "fertility": "low",
+          "e3g": 110.63,
+          "pdg": 1.44,
+          "lh": 1.02,
+          "fsh": 1.85,
+          "bbt": 97.84
+        },
+        {
+          "cycle_day": 7,
+          "date": "2026-02-23",
+          "time": "13:25",
+          "fertility": "high",
+          "e3g": 108.55,
+          "pdg": 0.96,
+          "lh": 3.07,
+          "fsh": 2.31,
+          "bbt": 98.24
+        },
+        {
+          "cycle_day": 8,
+          "date": "2026-02-24",
+          "time": "10:45",
+          "fertility": "high",
+          "e3g": 149.33,
+          "pdg": 1.68,
+          "lh": 0.4,
+          "fsh": 2.29,
+          "bbt": 97.34
+        },
+        {
+          "cycle_day": 9,
+          "date": "2026-02-25",
+          "time": "12:08",
+          "fertility": "high",
+          "e3g": 272.92,
+          "pdg": 2.55,
+          "lh": 2.74,
+          "fsh": 0.58,
+          "bbt": 97.77
+        },
+        {
+          "cycle_day": 10,
+          "date": "2026-02-26",
+          "time": "10:23",
+          "fertility": "high",
+          "e3g": 252.96,
+          "pdg": 2.77,
+          "lh": 2.36,
+          "fsh": 1.44,
+          "bbt": 97.43
+        },
+        {
+          "cycle_day": 11,
+          "date": "2026-02-27",
+          "time": "11:45",
+          "fertility": "high",
+          "e3g": 193.17,
+          "pdg": 1.58,
+          "lh": 2.85,
+          "fsh": 2.73,
+          "bbt": 97.18
+        },
+        {
+          "cycle_day": 12,
+          "date": "2026-02-28",
+          "time": "10:41",
+          "fertility": "peak",
+          "e3g": 412.73,
+          "pdg": 1.55,
+          "lh": 5.57,
+          "fsh": 2.41,
+          "bbt": 97.77
+        },
+        {
+          "cycle_day": 13,
+          "date": "2026-03-01",
+          "time": "11:22",
+          "fertility": "high",
+          "e3g": 358.74,
+          "pdg": 3.73,
+          "lh": 0.08,
+          "fsh": 1.83,
+          "bbt": null
+        },
+        {
+          "cycle_day": 14,
+          "date": "2026-03-02",
+          "time": "12:03",
+          "fertility": "low",
+          "e3g": 331.91,
+          "pdg": 1.93,
+          "lh": 3.89,
+          "fsh": 1.52,
+          "bbt": null
+        },
+        {
+          "cycle_day": 15,
+          "date": "2026-03-03",
+          "time": "12:20",
+          "fertility": "low",
+          "e3g": 600,
+          "pdg": 2.93,
+          "lh": 3.1,
+          "fsh": 1.66,
+          "bbt": null
+        },
+        {
+          "cycle_day": 16,
+          "date": "2026-03-04",
+          "time": "12:09",
+          "fertility": "peak",
+          "e3g": 372.17,
+          "pdg": 5.27,
+          "lh": 25.74,
+          "fsh": 2.91,
+          "bbt": null
+        },
+        {
+          "cycle_day": 17,
+          "date": "2026-03-05",
+          "time": "10:22",
+          "fertility": "high",
+          "e3g": 299.92,
+          "pdg": 3.4,
+          "lh": 1.56,
+          "fsh": 1.78,
+          "bbt": null
+        },
+        {
+          "cycle_day": 18,
+          "date": "2026-03-06",
+          "time": "11:41",
+          "fertility": "low",
+          "e3g": 233.42,
+          "pdg": 10.36,
+          "lh": 0.33,
+          "fsh": 1.23,
+          "bbt": null
+        },
+        {
+          "cycle_day": 19,
+          "date": "2026-03-07",
+          "time": "14:28",
+          "fertility": "low",
+          "e3g": 242.56,
+          "pdg": 5.45,
+          "lh": 8.14,
+          "fsh": 5.05,
+          "bbt": null
+        },
+        {
+          "cycle_day": 20,
+          "date": "2026-03-08",
+          "time": "12:21",
+          "fertility": "ovulation",
+          "e3g": 182.06,
+          "pdg": 6.14,
+          "lh": 3.7,
+          "fsh": 0.47,
+          "bbt": null
+        }
+      ],
+      "symptom_logs": [
+        {
+          "cycle_day": 7,
+          "date": "2026-02-23",
+          "vaginal_discharge": "spotting"
+        },
+        {
+          "cycle_day": 8,
+          "date": "2026-02-24",
+          "mood": [
+            "energetic"
+          ],
+          "vaginal_discharge": "spotting"
+        },
+        {
+          "cycle_day": 9,
+          "date": "2026-02-25",
+          "vaginal_discharge": "spotting"
+        },
+        {
+          "cycle_day": 10,
+          "date": "2026-02-26",
+          "vaginal_discharge": "spotting"
+        },
+        {
+          "cycle_day": 11,
+          "date": "2026-02-27",
+          "vaginal_discharge": "spotting"
+        }
+      ]
+    },
+    {
+      "cycle_id": "c1",
+      "start_date": "2026-01-21",
+      "end_date": "2026-02-16",
+      "cycle_length": 27,
+      "is_pregnancy": false,
+      "pregnancy_confirmed_cd": 18,
+      "hormone_readings": [
+        {
+          "cycle_day": 1,
+          "date": "2026-01-21",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": 97.84
+        },
+        {
+          "cycle_day": 2,
+          "date": "2026-01-22",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 3,
+          "date": "2026-01-23",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": 97.8
+        },
+        {
+          "cycle_day": 4,
+          "date": "2026-01-24",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": null
+        },
+        {
+          "cycle_day": 5,
+          "date": "2026-01-25",
+          "time": "09:00",
+          "fertility": "period",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": 97.86
+        },
+        {
+          "cycle_day": 6,
+          "date": "2026-01-26",
+          "time": "12:51",
+          "fertility": "low",
+          "e3g": 183.54,
+          "pdg": 2.92,
+          "lh": 0.05,
+          "fsh": 0.85,
+          "bbt": 97.57
+        },
+        {
+          "cycle_day": 7,
+          "date": "2026-01-27",
+          "time": "12:10",
+          "fertility": "low",
+          "e3g": 150.27,
+          "pdg": 2.88,
+          "lh": 0.09,
+          "fsh": 1.91,
+          "bbt": 97.46
+        },
+        {
+          "cycle_day": 8,
+          "date": "2026-01-28",
+          "time": "11:46",
+          "fertility": "low",
+          "e3g": 143.78,
+          "pdg": 2.23,
+          "lh": 0.05,
+          "fsh": 1.25,
+          "bbt": 97.59
+        },
+        {
+          "cycle_day": 9,
+          "date": "2026-01-29",
+          "time": "12:16",
+          "fertility": "low",
+          "e3g": 169.15,
+          "pdg": 1.67,
+          "lh": 0.1,
+          "fsh": 0.85,
+          "bbt": 97.79
+        },
+        {
+          "cycle_day": 10,
+          "date": "2026-01-30",
+          "time": "12:07",
+          "fertility": "low",
+          "e3g": 148.42,
+          "pdg": 1.73,
+          "lh": 0.08,
+          "fsh": 0.96,
+          "bbt": 97.61
+        },
+        {
+          "cycle_day": 11,
+          "date": "2026-01-31",
+          "time": "12:35",
+          "fertility": "high",
+          "e3g": 186.16,
+          "pdg": 1.66,
+          "lh": 0.08,
+          "fsh": 0.28,
+          "bbt": 97.46
+        },
+        {
+          "cycle_day": 12,
+          "date": "2026-02-01",
+          "time": "12:18",
+          "fertility": "high",
+          "e3g": 299.64,
+          "pdg": 2.35,
+          "lh": 0.06,
+          "fsh": 0.8,
+          "bbt": 97.12
+        },
+        {
+          "cycle_day": 13,
+          "date": "2026-02-02",
+          "time": "12:21",
+          "fertility": "high",
+          "e3g": 344.26,
+          "pdg": 2.37,
+          "lh": 0.06,
+          "fsh": 1.13,
+          "bbt": 97.43
+        },
+        {
+          "cycle_day": 14,
+          "date": "2026-02-03",
+          "time": "10:20",
+          "fertility": "high",
+          "e3g": 600,
+          "pdg": 3.02,
+          "lh": 0.07,
+          "fsh": 0.58,
+          "bbt": 97.41
+        },
+        {
+          "cycle_day": 15,
+          "date": "2026-02-04",
+          "time": "12:01",
+          "fertility": "peak",
+          "e3g": 546.96,
+          "pdg": 3.41,
+          "lh": 8.65,
+          "fsh": 8.66,
+          "bbt": 97.41
+        },
+        {
+          "cycle_day": 16,
+          "date": "2026-02-05",
+          "time": "10:16",
+          "fertility": "high",
+          "e3g": 404.48,
+          "pdg": 3.04,
+          "lh": 1.89,
+          "fsh": 1.84,
+          "bbt": 97.44
+        },
+        {
+          "cycle_day": 17,
+          "date": "2026-02-06",
+          "time": "12:15",
+          "fertility": "low",
+          "e3g": 119.81,
+          "pdg": 5.55,
+          "lh": 0.08,
+          "fsh": 1.85,
+          "bbt": 97.88
+        },
+        {
+          "cycle_day": 18,
+          "date": "2026-02-07",
+          "time": "11:42",
+          "fertility": "ovulation",
+          "e3g": 188.33,
+          "pdg": 13.8,
+          "lh": 0.07,
+          "fsh": 1.33,
+          "bbt": 98.42
+        },
+        {
+          "cycle_day": 19,
+          "date": "2026-02-08",
+          "time": "12:26",
+          "fertility": "low",
+          "e3g": 190.88,
+          "pdg": 19.63,
+          "lh": 0.09,
+          "fsh": 1.04,
+          "bbt": 98.06
+        },
+        {
+          "cycle_day": 20,
+          "date": "2026-02-09",
+          "time": "12:20",
+          "fertility": "low",
+          "e3g": 173.72,
+          "pdg": 25.65,
+          "lh": 0.1,
+          "fsh": 0.98,
+          "bbt": 98.16
+        },
+        {
+          "cycle_day": 21,
+          "date": "2026-02-10",
+          "time": "10:19",
+          "fertility": "low",
+          "e3g": 364.56,
+          "pdg": 40,
+          "lh": 0.7,
+          "fsh": 0.09,
+          "bbt": 98.04
+        },
+        {
+          "cycle_day": 22,
+          "date": "2026-02-11",
+          "time": "09:00",
+          "fertility": "low",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": 98.45
+        },
+        {
+          "cycle_day": 24,
+          "date": "2026-02-13",
+          "time": "09:00",
+          "fertility": "low",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": 98.15
+        },
+        {
+          "cycle_day": 25,
+          "date": "2026-02-14",
+          "time": "09:00",
+          "fertility": "low",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": 98.15
+        },
+        {
+          "cycle_day": 26,
+          "date": "2026-02-15",
+          "time": "09:00",
+          "fertility": "low",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": 97.97
+        },
+        {
+          "cycle_day": 27,
+          "date": "2026-02-16",
+          "time": "09:00",
+          "fertility": "low",
+          "e3g": null,
+          "pdg": null,
+          "lh": null,
+          "fsh": null,
+          "bbt": 98.04
+        }
+      ],
+      "symptom_logs": [
+        {
+          "cycle_day": 6,
+          "date": "2026-01-26",
+          "flow": "light"
+        },
+        {
+          "cycle_day": 7,
+          "date": "2026-01-27",
+          "flow": "light",
+          "vaginal_discharge": "spotting"
+        },
+        {
+          "cycle_day": 9,
+          "date": "2026-01-29",
+          "vaginal_discharge": "spotting"
+        },
+        {
+          "cycle_day": 11,
+          "date": "2026-01-31",
+          "vaginal_discharge": "eggwhite"
+        },
+        {
+          "cycle_day": 12,
+          "date": "2026-02-01",
+          "orgasm": "had_orgasm",
+          "sex": "unprotected"
+        },
+        {
+          "cycle_day": 13,
+          "date": "2026-02-02",
+          "vaginal_discharge": "watery"
+        },
+        {
+          "cycle_day": 14,
+          "date": "2026-02-03",
+          "mood": [
+            "energetic"
+          ],
+          "sex": "unprotected",
+          "sex_drive": "high_drive",
+          "vaginal_discharge": "watery"
+        },
+        {
+          "cycle_day": 15,
+          "date": "2026-02-04",
+          "sex": "unprotected",
+          "vaginal_discharge": "watery"
+        },
+        {
+          "cycle_day": 16,
+          "date": "2026-02-05",
+          "mood": [
+            "calm"
+          ],
+          "symptoms": [
+            "acne"
+          ],
+          "vaginal_discharge": "no_discharge"
+        },
+        {
+          "cycle_day": 17,
+          "date": "2026-02-06",
+          "pelvic_pain": "moderate",
+          "symptoms": [
+            "acne"
+          ],
+          "vaginal_discharge": "no_discharge"
+        },
+        {
+          "cycle_day": 19,
+          "date": "2026-02-08",
+          "mood": [
+            "low_energy"
+          ],
+          "vaginal_discharge": "sticky"
+        },
+        {
+          "cycle_day": 20,
+          "date": "2026-02-09",
+          "mood": [
+            "low_energy"
+          ],
+          "symptoms": [
+            "backache",
+            "fatigue"
+          ],
+          "vaginal_discharge": "creamy"
+        },
+        {
+          "cycle_day": 21,
+          "date": "2026-02-10",
+          "mood": [
+            "low_energy"
+          ],
+          "symptoms": [
+            "fatigue"
+          ]
+        }
+      ]
+    }
+  ]
+}
